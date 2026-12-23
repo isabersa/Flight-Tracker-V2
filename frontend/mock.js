@@ -1,0 +1,252 @@
+// Deterministic, four-minute mock scenario.
+// No aircraft network requests.
+
+// Cache a simulated snapshot for 15 seconds,
+// just like the real backend.
+
+const mockMath =
+  typeof module !== "undefined" && module.exports
+
+    ? require("./motion.js")
+    : { destination, distanceM };
+
+const MOCK_STEP_S = 15;
+const MOCK_CYCLE_S = 240;
+
+
+function createMockSource(
+  centre,
+  halfWidthM,
+  halfHeightM,
+  startMs = Date.now()
+) {
+
+  const { destination, distanceM } = mockMath;
+
+  const w = halfWidthM / 1000;
+  const h = halfHeightM / 1000;
+
+  // Scale the simulated aircraft positions
+  // to the actual map viewport.
+
+  const script = [
+
+    ["CRUISE", -0.5*w, 0.3*h, () => 90, () => 250],
+
+    ["TURN", 0.3*w, -0.3*h, s => (s*1.5)%360, () => 200],
+
+    ["SPEED", -0.5*w, -0.45*h, () => 90, s => s < 60 ? 150 : 300],
+
+    ["NORTH", 0.1*w, -0.65*h, () => 0, () => 120],
+
+    ["WOBBLE", -0.1*w, 0.50*h, () => 90, () => 180],
+
+    ["JUMP", 0.35*w, 0.35*h, () => 270, () => 180],
+
+    ["NEW", -0.2*w, -0.15*h, () => 45, () => 180],
+
+    ["LEAVE", w - 2, 0.1*h, () => 90, () => 300],
+
+    ["ENTER", -w - 2, -0.1*h, () => 90, () => 300],
+
+    ["NODIR", -0.1*w, -0.55*h, () => null, () => null],
+
+    ["REPEAT", 0.15*w, 0.72*h, () => 270, () => 170],
+
+    ["STALE", 0.6*w, -0.55*h, () => 180, () => 120],
+
+    ["GONE", 0.65*w, 0.6*h, () => 180, () => 120],
+  ];
+
+  let previousKey = null;
+  let previous = null;
+
+
+  // Generate an aircraft snapshot.
+  return function snapshotAt(now = Date.now()) {
+
+    const elapsed =
+      Math.max(0, now - startMs) / 1000;
+
+    const cycle =
+      Math.floor(elapsed / MOCK_CYCLE_S);
+
+    let tick = Math.floor(
+      elapsed % MOCK_CYCLE_S / MOCK_STEP_S
+    );
+
+    // Simulate a signal outage from 2:00 until 3:30.
+    if (tick > 8 && tick < 14) {
+      tick = 8;
+    }
+
+    const key = `${cycle}:${tick}`;
+
+    // Return the same snapshot between simulated updates.
+    if (key === previousKey) {
+      return previous;
+    }
+
+    const t = tick * MOCK_STEP_S;
+    const aircraft = [];
+
+
+    for (
+      const [name, east, north, trackAt, speedAt] of script
+    ) {
+
+      // NEW appears after 30 seconds
+      // and disappears after 90 seconds.
+      if (
+        name === "NEW" &&
+        (t < 30 || t >= 90)
+      ) {
+        continue;
+      }
+
+
+      // REPEAT retains its previous position
+      // in every odd-numbered snapshot.
+      const fixT = name === "REPEAT"
+
+        ? (tick - tick % 2) * MOCK_STEP_S
+        : t;
+
+
+      // Simulate aircraft with old position measurements.
+      const age =
+        name === "STALE" ? 45
+          : name === "GONE" ? 90
+          : 1;
+
+
+      // Calculate the aircraft's initial position.
+      let pos = destination(
+
+        ...destination(
+          ...centre,
+          90,
+          east * 1000
+        ),
+
+        0,
+        north * 1000
+      );
+
+
+      // Simulate aircraft movement one second at a time.
+      for (
+        let s = 0;
+        s < Math.max(0, fixT - age);
+        s++
+      ) {
+
+        if (trackAt(s) != null) {
+
+          pos = destination(
+            ...pos,
+            trackAt(s),
+            speedAt(s) * 1852 / 3600
+          );
+        }
+      }
+
+
+      // Introduce a small position discrepancy.
+      if (name === "WOBBLE" && tick % 2) {
+
+        pos = destination(
+          ...pos,
+          0,
+          200
+        );
+      }
+
+
+      // Introduce a large position discrepancy.
+      if (name === "JUMP" && tick >= 4) {
+
+        pos = destination(
+          ...pos,
+          0,
+          5000
+        );
+      }
+
+
+      const track = trackAt(fixT);
+
+
+      // Generate normalized aircraft data.
+      aircraft.push({
+
+        icao: name,
+        callsign: name,
+
+        registration: null,
+        aircraft_type: "B738",
+
+        latitude: pos[0],
+        longitude: pos[1],
+
+        altitude_ft: 5000,
+
+        ground_speed_kt: speedAt(fixT),
+        vertical_rate_fpm: 0,
+
+        track_deg: track,
+
+        heading_deg:
+          name === "CRUISE" ? null : track,
+
+        distance_nm:
+          distanceM(centre, pos) / 1852,
+
+        bearing_deg: null,
+
+        on_ground: false,
+
+        position_age_s:
+          age + t - fixT,
+
+        is_stale:
+          age + t - fixT > 30,
+
+        squawk: null,
+        emergency: "none",
+      });
+    }
+
+
+    previousKey = key;
+
+    previous = {
+
+      last_updated: new Date(
+        startMs +
+        (cycle * MOCK_CYCLE_S + t) * 1000
+      ).toISOString(),
+
+      last_error: null,
+
+      aircraft_count: aircraft.length,
+
+      aircraft,
+    };
+
+
+    return previous;
+  };
+}
+
+
+// Export for automated testing.
+if (
+  typeof module !== "undefined" &&
+  module.exports
+) {
+
+  module.exports = {
+    createMockSource
+  };
+}

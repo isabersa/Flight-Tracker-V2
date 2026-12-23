@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -56,11 +55,23 @@
   </aside>
 
 
-  <!-- Selected aircraft -->
-  <aside id="details" aria-label="Aircraft details" hidden>
-    <button id="details-close" type="button" aria-label="Close details">×</button>
+  <!-- Selected aircraft details panel -->
+  <aside
+    id="details"
+    aria-label="Aircraft details"
+    hidden
+  >
+
+    <button
+      id="details-close"
+      type="button"
+      aria-label="Close details"
+    >×</button>
+
     <h2 id="details-title"></h2>
+
     <dl id="details-list"></dl>
+
   </aside>
 
 
@@ -71,8 +82,11 @@
     crossorigin=""
   ></script>
 
+
   <!-- Application JavaScript -->
+  <script src="/static/motion.js"></script>
   <script src="/static/aircraft.js"></script>
+  <script src="/static/mock.js"></script>
   <script src="/static/app.js"></script>
 
 </body>

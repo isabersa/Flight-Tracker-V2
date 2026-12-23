@@ -1,5 +1,6 @@
-
+import math
 import os
+import threading
 import time
 from datetime import datetime, timezone
 
@@ -17,7 +18,9 @@ class FlightTracker:
             os.getenv("POLL_INTERVAL_SECONDS", "15")
         )
 
-        if self.poll_interval < 15:
+        # Prevent excessively frequent API requests.
+        if not math.isfinite(self.poll_interval) or self.poll_interval < 15:
+
             raise ValueError(
                 "Polling interval must be at least 15 seconds."
             )
@@ -26,60 +29,78 @@ class FlightTracker:
         self.last_updated = None
         self.last_error = None
 
+        # Protect the cached data from simultaneous
+        # reads and writes across different threads.
+        self.lock = threading.Lock()
+
+
     def update(self):
 
         try:
-            # Retrieve raw aircraft data
+
+            # Retrieve raw aircraft data.
             data = self.client.fetch_aircraft()
 
-            # Retain airborne aircraft only
+            # Record the time when the data was received.
+            fetched_at = datetime.now(
+                timezone.utc
+            ).isoformat()
+
+            # Retain airborne aircraft only.
             aircraft = process_aircraft(
                 data["ac"],
                 include_ground=False
             )
 
-            # Update the cached aircraft snapshot
-            self.aircraft = aircraft
+            # Safely update the cached aircraft snapshot.
+            with self.lock:
 
-            self.last_updated = datetime.now(
-                timezone.utc
-            ).isoformat()
-
-            self.last_error = None
+                self.aircraft = aircraft
+                self.last_updated = fetched_at
+                self.last_error = None
 
             return True
 
+
         except Exception as error:
 
-            self.last_error = str(error)
+            with self.lock:
+
+                self.last_error = str(error)
 
             print(f"Update failed: {error}")
 
-            # Preserve the previous successful snapshot
+            # Preserve the previous successful snapshot.
             return False
+
 
     def get_snapshot(self):
 
-        return {
-            "last_updated": self.last_updated,
-            "last_error": self.last_error,
-            "aircraft_count": len(self.aircraft),
-            "aircraft": self.aircraft
-        }
+        with self.lock:
+
+            return {
+                "last_updated": self.last_updated,
+                "last_error": self.last_error,
+                "aircraft_count": len(self.aircraft),
+                "aircraft": self.aircraft
+            }
+
 
     def close(self):
+
         self.client.close()
 
 
-# Standalone polling test
+# Standalone polling test.
 if __name__ == "__main__":
 
     tracker = FlightTracker()
 
-    # Limit initial test to five requests
+    # Limit the development test to five requests.
     max_updates = 5
 
     try:
+
         for update_number in range(1, max_updates + 1):
 
             print(f"\n--- Update {update_number} ---")
@@ -87,6 +108,7 @@ if __name__ == "__main__":
             success = tracker.update()
 
             if not success:
+
                 print("Stopping test after failed request.")
                 break
 
@@ -115,10 +137,15 @@ if __name__ == "__main__":
                 )
 
             if update_number < max_updates:
+
                 time.sleep(tracker.poll_interval)
 
+
     except KeyboardInterrupt:
+
         print("\nTracker stopped by user.")
 
+
     finally:
+
         tracker.close()

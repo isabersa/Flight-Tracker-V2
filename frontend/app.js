@@ -1,16 +1,18 @@
-
 const METRES_PER_NM = 1852;
 const REFRESH_MS = 3000;
 const ZOOM_OFFSET = 1;
-const STALE_THRESHOLD_SECONDS = 30;
-// Open the page with ?mock to use fake planes
-const MOCK = new URLSearchParams(location.search).has("mock");
+
+let mockSource = null;
 let planes;
 
 
-// Retrieve JSON from the local backend
+// Retrieve JSON from the local backend.
 async function getJson(url) {
-  const response = await fetch(url);
+
+  const response = await fetch(url, {
+    cache: "no-store",
+    signal: AbortSignal.timeout(5000)
+  });
 
   if (!response.ok) {
     throw new Error(`${url} returned ${response.status}`);
@@ -20,8 +22,9 @@ async function getJson(url) {
 }
 
 
-// Add selected geographical labels
+// Add selected geographical labels.
 function addMapLabels(map) {
+
   const labels = [
     { name: "Toronto", lat: 43.6532, lon: -79.3832 },
     { name: "Vaughan", lat: 43.8372, lon: -79.5083 },
@@ -36,6 +39,7 @@ function addMapLabels(map) {
   ];
 
   labels.forEach(location => {
+
     const icon = L.divIcon({
       className: "map-label",
       html: location.name,
@@ -43,27 +47,32 @@ function addMapLabels(map) {
       iconAnchor: [60, 10]
     });
 
-    L.marker([location.lat, location.lon], {
-      icon,
-      interactive: false,
-      keyboard: false,
-      zIndexOffset: -1000
-    }).addTo(map);
+    L.marker(
+      [location.lat, location.lon],
+      {
+        icon,
+        interactive: false,
+        keyboard: false,
+        zIndexOffset: -1000
+      }
+    ).addTo(map);
   });
 }
 
 
-// Initialize the fixed geographical map
+// Initialize the fixed geographical map.
 function createMap(config) {
+
   const centre = [
     config.latitude,
     config.longitude
   ];
 
   const map = L.map("map", {
+
     zoomSnap: 0.25,
 
-    // Disable user navigation
+    // Disable user navigation.
     zoomControl: false,
     dragging: false,
     scrollWheelZoom: false,
@@ -74,52 +83,70 @@ function createMap(config) {
   });
 
 
-    // CARTO Dark Matter without geographical labels
-    const cartoKey = encodeURIComponent(config.carto_api_key);
+  // CARTO Dark Matter without geographical labels.
+  const cartoKey =
+    encodeURIComponent(config.carto_api_key);
 
-    L.tileLayer(
+  L.tileLayer(
+
     `https://basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}.png?key=${cartoKey}`,
-    {
-        maxZoom: 19,
 
-        attribution:
+    {
+      maxZoom: 19,
+
+      attribution:
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | ' +
         '&copy; <a href="https://carto.com/attributions">CARTO</a> | ' +
         'Aircraft: <a href="https://www.adsb.lol/">ADSB.lol</a>'
     }
-    ).addTo(map);
+
+  ).addTo(map);
 
 
-  // Calculate the initial viewing area
-  const radius = config.radius_nm * METRES_PER_NM;
+  // Calculate the initial viewing area.
+  const radius =
+    config.radius_nm * METRES_PER_NM;
 
-  const bounds = L.latLng(centre).toBounds(radius * 2);
+  const bounds =
+    L.latLng(centre).toBounds(radius * 2);
 
 
-  // Set fixed map position and zoom
+  // Set fixed map position and zoom.
   function fitMap() {
-    const zoom = map.getBoundsZoom(bounds) + ZOOM_OFFSET;
-    map.setView(centre, zoom, { animate: false });
+
+    const zoom =
+      map.getBoundsZoom(bounds) + ZOOM_OFFSET;
+
+    map.setView(
+      centre,
+      zoom,
+      { animate: false }
+    );
   }
 
   fitMap();
 
-  // Maintain framing when the window changes size
+
+  // Maintain framing when the window changes size.
   map.on("resize", fitMap);
 
 
-  // Add selected geographical labels
+  // Add selected geographical labels.
   addMapLabels(map);
 
 
-  // Tracking centre marker
+  // Tracking centre marker.
   L.circleMarker(centre, {
+
     radius: 6,
     color: "#dcecff",
     weight: 2,
+
     fillColor: "#3288ff",
     fillOpacity: 1,
+
     interactive: false
+
   }).addTo(map);
 
 
@@ -127,62 +154,96 @@ function createMap(config) {
 }
 
 
-// Refresh aircraft count and connection status
+// Retrieve either simulated aircraft or cached live data.
 async function getAircraft() {
-  if (!MOCK) return getJson("/api/aircraft");
 
-  const data = await getJson("/static/mock-aircraft.json");
-  data.last_updated = new Date().toISOString();
-  return data;
+  return mockSource
+
+    ? mockSource()
+
+    : getJson("/api/aircraft");
 }
 
 
+// Refresh aircraft data and connection status.
 async function refreshStatus() {
-  const message = document.getElementById("message");
+
+  const message =
+    document.getElementById("message");
 
   try {
+
     const data = await getAircraft();
+
     planes.update(data);
 
+
     if (data.last_updated) {
-      const updated = new Date(data.last_updated);
+
+      const updated =
+        new Date(data.last_updated);
 
       document.getElementById("updated").textContent =
         updated.toLocaleTimeString();
 
+
       const ageSeconds =
         (Date.now() - updated.getTime()) / 1000;
 
-      if (MOCK) {
-        message.textContent = "Mock data - testing mode";
+
+      // Mock simulation status.
+      if (mockSource) {
+
+        message.textContent =
+          ageSeconds > DIM_AFTER_S
+
+            ? "Mock data - simulated outage"
+            : "Mock data - testing mode";
+
         message.dataset.state = "warning";
 
+
+      // Backend update failure.
       } else if (data.last_error) {
+
         message.textContent =
           "Update failed. Showing cached data.";
 
         message.dataset.state = "warning";
 
-      } else if (ageSeconds > STALE_THRESHOLD_SECONDS) {
+
+      // Outdated aircraft data.
+      } else if (ageSeconds > DIM_AFTER_S) {
+
         message.textContent =
           "Aircraft data is outdated.";
 
         message.dataset.state = "warning";
 
+
+      // Current aircraft data.
       } else {
-        message.textContent = "Data current";
+
+        message.textContent =
+          "Data current - positions estimated";
+
         message.dataset.state = "live";
       }
 
+
     } else {
+
       message.textContent = data.last_error
+
         ? "Aircraft update failed."
         : "Waiting for aircraft data...";
 
       message.dataset.state = "warning";
     }
 
+
   } catch (error) {
+
     console.error(error);
 
     message.textContent =
@@ -191,28 +252,88 @@ async function refreshStatus() {
     message.dataset.state = "error";
   }
 
-  // Schedule the next local cache request
+
+  // Schedule the next local cache request.
+  // Requests do not overlap.
   setTimeout(refreshStatus, REFRESH_MS);
 }
 
 
-// Application entry point
+// Application entry point.
 async function start() {
-  try {
-    const config = await getJson("/api/config");
 
+  try {
+
+    // Retrieve the configuration from FastAPI.
+    const config =
+      await getJson("/api/config");
+
+
+    // Initialize the map.
     const map = createMap(config);
+
+
+    // Initialize the dynamic mock simulation when enabled.
+    if (config.mock_mode) {
+
+      const centre = [
+        config.latitude,
+        config.longitude
+      ];
+
+      const bounds = map.getBounds();
+
+      const halfWidthM = distanceM(
+        centre,
+        [centre[0], bounds.getEast()]
+      );
+
+      const halfHeightM = distanceM(
+        centre,
+        [bounds.getNorth(), centre[1]]
+      );
+
+      mockSource = createMockSource(
+        centre,
+        halfWidthM,
+        halfHeightM
+      );
+
+
+    } else if (
+      new URLSearchParams(location.search).has("mock")
+    ) {
+
+      // A URL flag cannot stop a backend
+      // that is already polling ADSB.lol.
+
+      throw new Error(
+        "Start the server with MOCK_MODE=true before mock testing."
+      );
+    }
+
+
+    // Initialize the aircraft layer.
     planes = createAircraftLayer(map);
 
+
+    // Begin refreshing aircraft data.
     refreshStatus();
 
+
   } catch (error) {
+
     console.error(error);
 
-    const message = document.getElementById("message");
+    const message =
+      document.getElementById("message");
 
     message.textContent =
-      "Map failed to load.";
+      new URLSearchParams(location.search).has("mock")
+
+        ? "For mock mode, start server with MOCK_MODE=true."
+
+        : "Map failed to load. Check console.";
 
     message.dataset.state = "error";
   }
