@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <title>Flight Tracker V2</title>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  >
+
+  <!-- Application CSS -->
+  <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+  <!-- Fixed aircraft tracking map -->
+  <main
+    id="map"
+    aria-label="Aircraft tracking map"
+  ></main>
+
+
+  <!-- Tracking status panel -->
+  <aside
+    id="status"
+    aria-label="Tracking status"
+  >
+
+    <p>
+      <strong id="count">–</strong> aircraft tracked
+    </p>
+
+    <p>
+      Updated <span id="updated">never</span>
+    </p>
+
+    <p id="message" role="status">
+      Connecting...
+    </p>
+
+  </aside>
+
+
+  <!-- Leaflet JavaScript -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <!-- Application JavaScript -->
+  <script src="/static/app.js"></script>
+
+</body>
+
+</html>
