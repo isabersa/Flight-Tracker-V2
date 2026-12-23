@@ -3,6 +3,9 @@ const METRES_PER_NM = 1852;
 const REFRESH_MS = 3000;
 const ZOOM_OFFSET = 1;
 const STALE_THRESHOLD_SECONDS = 30;
+// Open the page with ?mock to use fake planes
+const MOCK = new URLSearchParams(location.search).has("mock");
+let planes;
 
 
 // Retrieve JSON from the local backend
@@ -125,17 +128,24 @@ function createMap(config) {
 
 
 // Refresh aircraft count and connection status
+async function getAircraft() {
+  if (!MOCK) return getJson("/api/aircraft");
+
+  const data = await getJson("/static/mock-aircraft.json");
+  data.last_updated = new Date().toISOString();
+  return data;
+}
+
+
 async function refreshStatus() {
   const message = document.getElementById("message");
 
   try {
-    const data = await getJson("/api/aircraft");
+    const data = await getAircraft();
+    planes.update(data);
 
     if (data.last_updated) {
       const updated = new Date(data.last_updated);
-
-      document.getElementById("count").textContent =
-        data.aircraft_count;
 
       document.getElementById("updated").textContent =
         updated.toLocaleTimeString();
@@ -143,7 +153,11 @@ async function refreshStatus() {
       const ageSeconds =
         (Date.now() - updated.getTime()) / 1000;
 
-      if (data.last_error) {
+      if (MOCK) {
+        message.textContent = "Mock data - testing mode";
+        message.dataset.state = "warning";
+
+      } else if (data.last_error) {
         message.textContent =
           "Update failed. Showing cached data.";
 
@@ -187,7 +201,8 @@ async function start() {
   try {
     const config = await getJson("/api/config");
 
-    createMap(config);
+    const map = createMap(config);
+    planes = createAircraftLayer(map);
 
     refreshStatus();
 

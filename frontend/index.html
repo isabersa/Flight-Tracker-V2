@@ -41,7 +41,8 @@
   >
 
     <p>
-      <strong id="count">–</strong> aircraft tracked
+      <strong id="count">–</strong> visible of
+      <span id="total">–</span> tracked
     </p>
 
     <p>
@@ -55,6 +56,14 @@
   </aside>
 
 
+  <!-- Selected aircraft -->
+  <aside id="details" aria-label="Aircraft details" hidden>
+    <button id="details-close" type="button" aria-label="Close details">×</button>
+    <h2 id="details-title"></h2>
+    <dl id="details-list"></dl>
+  </aside>
+
+
   <!-- Leaflet JavaScript -->
   <script
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
@@ -63,6 +72,7 @@
   ></script>
 
   <!-- Application JavaScript -->
+  <script src="/static/aircraft.js"></script>
   <script src="/static/app.js"></script>
 
 </body>
