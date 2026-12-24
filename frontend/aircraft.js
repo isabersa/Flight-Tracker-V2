@@ -1,6 +1,33 @@
 // Aircraft markers, freshness and the details panel.
 // Freshness thresholds and motion helpers come from motion.js.
 
+
+// Display the full aircraft model and original ICAO type.
+function typeRows(plane) {
+
+  const code = typeof plane.aircraft_type === "string"
+    ? plane.aircraft_type.trim().toUpperCase()
+    : "";
+
+  const model = typeof plane.aircraft_model === "string"
+    ? plane.aircraft_model.trim()
+    : "";
+
+  return [
+
+    [
+      "Aircraft",
+      model || (code ? "Unknown model" : "Unknown")
+    ],
+
+    [
+      "ICAO type",
+      code || "Unknown"
+    ],
+  ];
+}
+
+
 const PLANE_SVG = `<svg viewBox="0 0 40 40" width="40" height="40">
   <path class="plane-shape" d="M20 2c2 0 3 3 3 7v6l14 8v4l-14-5v9l5 4v3l-8-2-8 2v-3l5-4v-9L3 27v-4l14-8V9c0-4 1-7 3-7z"/>
   <path class="diamond-shape" d="M20 9l11 11-11 11L9 20z"/>
@@ -9,9 +36,9 @@ const PLANE_SVG = `<svg viewBox="0 0 40 40" width="40" height="40">
 
 function createAircraftLayer(map) {
 
-  const markers = new Map(); // ICAO -> Leaflet marker
+  const markers = new Map();
 
-  let states = new Map(); // ICAO -> motion state
+  let states = new Map();
   let lastStamp = -Infinity;
   let total = 0;
   let selected = null;
@@ -39,7 +66,9 @@ function createAircraftLayer(map) {
     ).addTo(map);
 
     marker.on("click", () => {
+
       selected = plane.icao;
+
       refreshPresentation(Date.now());
     });
 
@@ -59,9 +88,13 @@ function createAircraftLayer(map) {
     // Prefer heading for aircraft icon orientation.
     // Fall back to ground track when heading is unavailable.
     const direction = validDirection(plane.heading_deg)
+
       ? plane.heading_deg
+
       : validDirection(plane.track_deg)
+
         ? plane.track_deg
+
         : null;
 
     element.querySelector("svg").style.transform =
@@ -103,16 +136,21 @@ function createAircraftLayer(map) {
     list.replaceChildren();
 
     if (!plane) {
+
       title.textContent = "Signal lost or out of view";
+
       return;
     }
 
+
     const value = (number, unit) =>
+
       !Number.isFinite(number)
 
         ? "Unknown"
 
         : `${Math.round(number).toLocaleString()}${unit === "°" ? "" : " "}${unit}`;
+
 
     const headingKnown =
       validDirection(plane.heading_deg);
@@ -122,14 +160,20 @@ function createAircraftLayer(map) {
       ? plane.heading_deg
 
       : validDirection(plane.track_deg)
+
         ? plane.track_deg
+
         : null;
+
 
     title.textContent =
       plane.callsign || plane.icao;
 
+
+    // Aircraft identification followed by flight information.
     const rows = [
-      ["Type", plane.aircraft_type ?? "Unknown"],
+
+      ...typeRows(plane),
 
       ["Registration", plane.registration ?? "Unknown"],
 
@@ -144,16 +188,21 @@ function createAircraftLayer(map) {
 
       [
         "Distance",
+
         !Number.isFinite(plane.distance_nm)
+
           ? "Unknown"
+
           : `${plane.distance_nm.toFixed(1)} NM`
       ],
     ];
+
 
     rows.push([
       "Position",
       `${positionMode(state, now)} · fix ${Math.round(age)} s old`
     ]);
+
 
     for (const [name, text] of rows) {
 
@@ -201,9 +250,13 @@ function createAircraftLayer(map) {
 
         // Avoid unnecessary marker position updates.
         if (
+
           Math.abs(old.lat - position[0]) > 1e-8 ||
+
           Math.abs(old.lng - position[1]) > 1e-8
+
         ) {
+
           marker.setLatLng(position);
         }
 
@@ -211,9 +264,11 @@ function createAircraftLayer(map) {
 
         // Create a marker for a newly visible aircraft.
         const newMarker = createMarker({
+
           ...state.plane,
 
           latitude: position[0],
+
           longitude: position[1],
         });
 
@@ -223,12 +278,14 @@ function createAircraftLayer(map) {
       }
     }
 
+
     // Remove aircraft that have disappeared or left the map.
     for (const [icao, marker] of markers) {
 
       if (!visible.has(icao)) {
 
         marker.remove();
+
         markers.delete(icao);
 
         changed = true;
@@ -239,7 +296,7 @@ function createAircraftLayer(map) {
   }
 
 
-  // Refresh labels, colours, aircraft count and details.
+  // Refresh labels, colours, counters and details.
   // This does not run on every animation frame.
   function refreshPresentation(now) {
 
@@ -254,16 +311,22 @@ function createAircraftLayer(map) {
       );
     }
 
+
     document.getElementById("count").textContent =
       markers.size;
 
     document.getElementById("total").textContent =
       total;
 
+
     showDetails(
+
       markers.has(selected)
+
         ? states.get(selected)
+
         : null,
+
       now
     );
   }
@@ -274,6 +337,7 @@ function createAircraftLayer(map) {
     const now = Date.now();
 
     move(now);
+
     refreshPresentation(now);
   }
 
@@ -284,7 +348,6 @@ function createAircraftLayer(map) {
   function frame(time) {
 
     // Target approximately 30 FPS on a 60 Hz display.
-    // Actual movement depends on elapsed time, not frame count.
     if (time - lastFrame >= 31) {
 
       lastFrame = time;
@@ -292,6 +355,7 @@ function createAircraftLayer(map) {
       const now = Date.now();
 
       if (move(now)) {
+
         refreshPresentation(now);
       }
     }
@@ -304,6 +368,7 @@ function createAircraftLayer(map) {
 
   // Close the selected aircraft details panel.
   document.getElementById("details-close")
+
     .addEventListener("click", () => {
 
       selected = null;
@@ -329,41 +394,61 @@ function createAircraftLayer(map) {
       const fetchedAt =
         Date.parse(data.last_updated);
 
+
       // Ignore repeated or older cached snapshots.
       if (
+
         Number.isFinite(fetchedAt) &&
+
         fetchedAt > lastStamp
+
       ) {
 
         const now = Date.now();
+
         const next = new Map();
+
 
         for (const plane of data.aircraft) {
 
           if (
+
             !plane ||
+
             typeof plane.icao !== "string" ||
+
             !plane.icao
+
           ) {
             continue;
           }
 
+
           const state = ingest(
+
             states.get(plane.icao),
+
             plane,
+
             fetchedAt,
+
             now
           );
 
+
           if (state) {
+
             next.set(plane.icao, state);
           }
         }
 
+
         states = next;
 
         total = Number.isFinite(data.aircraft_count)
+
           ? data.aircraft_count
+
           : next.size;
 
         lastStamp = fetchedAt;

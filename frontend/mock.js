@@ -1,17 +1,94 @@
 // Deterministic, four-minute mock scenario.
 // No aircraft network requests.
 
-// Cache a simulated snapshot for 15 seconds,
-// just like the real backend.
-
 const mockMath =
   typeof module !== "undefined" && module.exports
-
     ? require("./motion.js")
     : { destination, distanceM };
 
 const MOCK_STEP_S = 15;
 const MOCK_CYCLE_S = 240;
+
+
+// Aircraft type names used by the mock simulation.
+// Automated tests compare these names against our database.
+const MOCK_TYPES = {
+
+  "B738": [
+    "Boeing",
+    "Boeing 737-800"
+  ],
+
+  "DH8D": [
+    "De Havilland Canada",
+    "De Havilland Canada Dash 8-400 (Q400)"
+  ],
+
+  "A21N": [
+    "Airbus",
+    "Airbus A321neo"
+  ],
+
+  "B77W": [
+    "Boeing",
+    "Boeing 777-300ER"
+  ],
+
+  "B38M": [
+    "Boeing",
+    "Boeing 737 MAX 8"
+  ],
+
+  "A388": [
+    "Airbus",
+    "Airbus A380-800"
+  ],
+
+  "C172": [
+    "Cessna",
+    "Cessna 172 Skyhawk"
+  ],
+
+  "A359": [
+    "Airbus",
+    "Airbus A350-900"
+  ],
+
+  "E295": [
+    "Embraer",
+    "Embraer E195-E2"
+  ],
+
+  "A320": [
+    "Airbus",
+    "Airbus A320"
+  ],
+
+  "C30J": [
+    "Lockheed",
+    "Lockheed C-130J Super Hercules"
+  ]
+};
+
+
+// Assign an aircraft type to each simulated aircraft.
+const MOCK_CODES = {
+
+  "CRUISE": "B738",
+  "TURN": "DH8D",
+  "SPEED": "A21N",
+  "NORTH": "B77W",
+  "WOBBLE": "B38M",
+  "JUMP": "A388",
+  "NEW": "C172",
+  "LEAVE": "A359",
+  "ENTER": "E295",
+  "NODIR": "ZZZZ",
+  "REPEAT": "A320",
+  "STALE": "C30J",
+  "GONE": null
+
+};
 
 
 function createMockSource(
@@ -26,9 +103,9 @@ function createMockSource(
   const w = halfWidthM / 1000;
   const h = halfHeightM / 1000;
 
-  // Scale the simulated aircraft positions
-  // to the actual map viewport.
 
+  // Scale simulated aircraft positions
+  // to the actual map viewport.
   const script = [
 
     ["CRUISE", -0.5*w, 0.3*h, () => 90, () => 250],
@@ -58,7 +135,9 @@ function createMockSource(
     ["GONE", 0.65*w, 0.6*h, () => 180, () => 120],
   ];
 
+
   let previousKey = null;
+
   let previous = null;
 
 
@@ -75,19 +154,26 @@ function createMockSource(
       elapsed % MOCK_CYCLE_S / MOCK_STEP_S
     );
 
+
     // Simulate a signal outage from 2:00 until 3:30.
     if (tick > 8 && tick < 14) {
+
       tick = 8;
     }
 
+
     const key = `${cycle}:${tick}`;
+
 
     // Return the same snapshot between simulated updates.
     if (key === previousKey) {
+
       return previous;
     }
 
+
     const t = tick * MOCK_STEP_S;
+
     const aircraft = [];
 
 
@@ -98,9 +184,13 @@ function createMockSource(
       // NEW appears after 30 seconds
       // and disappears after 90 seconds.
       if (
+
         name === "NEW" &&
+
         (t < 30 || t >= 90)
+
       ) {
+
         continue;
       }
 
@@ -110,13 +200,17 @@ function createMockSource(
       const fixT = name === "REPEAT"
 
         ? (tick - tick % 2) * MOCK_STEP_S
+
         : t;
 
 
       // Simulate aircraft with old position measurements.
       const age =
+
         name === "STALE" ? 45
+
           : name === "GONE" ? 90
+
           : 1;
 
 
@@ -130,6 +224,7 @@ function createMockSource(
         ),
 
         0,
+
         north * 1000
       );
 
@@ -181,23 +276,41 @@ function createMockSource(
       aircraft.push({
 
         icao: name,
+
         callsign: name,
 
         registration: null,
-        aircraft_type: "B738",
 
+
+        // Aircraft identification.
+        aircraft_type: MOCK_CODES[name],
+
+        aircraft_manufacturer:
+          MOCK_TYPES[MOCK_CODES[name]]?.[0] ?? null,
+
+        aircraft_model:
+          MOCK_TYPES[MOCK_CODES[name]]?.[1] ?? null,
+
+
+        // Aircraft position.
         latitude: pos[0],
+
         longitude: pos[1],
 
         altitude_ft: 5000,
 
+
+        // Aircraft motion.
         ground_speed_kt: speedAt(fixT),
+
         vertical_rate_fpm: 0,
 
         track_deg: track,
 
         heading_deg:
+
           name === "CRUISE" ? null : track,
+
 
         distance_nm:
           distanceM(centre, pos) / 1852,
@@ -206,6 +319,8 @@ function createMockSource(
 
         on_ground: false,
 
+
+        // Aircraft data freshness.
         position_age_s:
           age + t - fixT,
 
@@ -213,6 +328,7 @@ function createMockSource(
           age + t - fixT > 30,
 
         squawk: null,
+
         emergency: "none",
       });
     }
@@ -220,11 +336,15 @@ function createMockSource(
 
     previousKey = key;
 
+
     previous = {
 
       last_updated: new Date(
+
         startMs +
+
         (cycle * MOCK_CYCLE_S + t) * 1000
+
       ).toISOString(),
 
       last_error: null,
