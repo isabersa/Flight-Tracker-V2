@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+
   <meta charset="utf-8">
 
   <meta
@@ -11,6 +12,7 @@
 
   <title>Flight Tracker V2</title>
 
+
   <!-- Leaflet CSS -->
   <link
     rel="stylesheet"
@@ -19,10 +21,12 @@
     crossorigin=""
   >
 
+
   <!-- Application CSS -->
   <link rel="stylesheet" href="/static/style.css">
 
 </head>
+
 
 <body>
 
@@ -62,15 +66,188 @@
     hidden
   >
 
-    <button
-      id="details-close"
-      type="button"
-      aria-label="Close details"
-    >×</button>
 
-    <h2 id="details-title"></h2>
+    <!-- Flight identification -->
+    <header>
 
-    <dl id="details-list"></dl>
+      <div class="flight-identification">
+
+        <h2 id="details-title"></h2>
+
+        <p id="details-airline"></p>
+
+      </div>
+
+      <button
+        id="details-close"
+        type="button"
+        aria-label="Close aircraft details"
+      >×</button>
+
+    </header>
+
+
+    <!-- Selected aircraft information -->
+    <div id="details-body">
+
+
+      <!-- Representative aircraft photograph -->
+      <figure>
+
+        <span id="photo-placeholder">
+          Photo coming soon
+        </span>
+
+        <img
+          id="aircraft-photo"
+          alt="Representative photograph of the aircraft type"
+          hidden
+        >
+
+        <figcaption id="photo-credit"></figcaption>
+
+      </figure>
+
+
+      <!-- Aircraft model -->
+      <section
+        class="aircraft-identification"
+        aria-label="Aircraft identification"
+      >
+
+        <h3 id="details-model"></h3>
+
+        <p id="details-maker"></p>
+
+      </section>
+
+
+      <!-- Estimated flight route -->
+      <section
+        class="flight-route"
+        aria-labelledby="route-heading"
+      >
+
+        <h3 id="route-heading">
+          Estimated route
+        </h3>
+
+
+        <!-- Known departure and arrival airports -->
+        <div id="route-known" hidden>
+
+          <div class="route-airport route-origin">
+
+            <span class="route-airport-label">
+              Origin
+            </span>
+
+            <strong id="route-origin-code">–</strong>
+
+            <span id="route-origin-city"></span>
+
+          </div>
+
+
+          <!-- Direction of the flight -->
+          <span
+            class="route-arrow"
+            aria-hidden="true"
+          >→</span>
+
+
+          <div class="route-airport route-destination">
+
+            <span class="route-airport-label">
+              Destination
+            </span>
+
+            <strong id="route-destination-code">–</strong>
+
+            <span id="route-destination-city"></span>
+
+          </div>
+
+        </div>
+
+
+        <!-- Fallback for unavailable route information -->
+        <div id="route-unknown">
+          Unknown
+        </div>
+
+      </section>
+
+
+      <!-- Flight telemetry -->
+      <dl class="flight-telemetry">
+
+        <div>
+
+          <dt>Altitude</dt>
+
+          <dd id="stat-altitude">–</dd>
+
+        </div>
+
+
+        <div>
+
+          <dt>Ground speed</dt>
+
+          <dd id="stat-speed">–</dd>
+
+        </div>
+
+
+        <div>
+
+          <dt>Vertical rate</dt>
+
+          <dd id="stat-rate">–</dd>
+
+        </div>
+
+
+        <div>
+
+          <dt id="stat-direction-label">
+            Heading
+          </dt>
+
+          <dd id="stat-direction">–</dd>
+
+        </div>
+
+      </dl>
+
+
+      <!-- Distance and position freshness -->
+      <p id="details-position"></p>
+
+
+      <!-- Emergency information -->
+      <p id="details-alert"></p>
+
+
+      <!-- Large airline branding at the bottom -->
+      <div class="airline-branding">
+
+        <div id="logo-box">
+
+          <span id="logo-code">–</span>
+
+          <img
+            id="airline-logo"
+            alt=""
+            hidden
+          >
+
+        </div>
+
+      </div>
+
+    </div>
 
   </aside>
 
@@ -85,9 +262,15 @@
 
   <!-- Application JavaScript -->
   <script src="/static/motion.js"></script>
+
+  <script src="/static/panel.js"></script>
+
   <script src="/static/aircraft.js"></script>
+
   <script src="/static/mock.js"></script>
+
   <script src="/static/app.js"></script>
+
 
 </body>
 

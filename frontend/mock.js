@@ -91,6 +91,214 @@ const MOCK_CODES = {
 };
 
 
+// Airline branding scenarios for offline testing.
+// Format: [ICAO operator, operator name, logo URL].
+const MOCK_AIRLINES = {
+
+  "CRUISE": [
+    "UAL",
+    "United Airlines",
+    "/static/assets/airlines/UAL.png"
+  ],
+
+  "TURN": [
+    "JZA",
+    "Jazz Aviation",
+    "/static/assets/airlines/JZA.png"
+  ],
+
+  "SPEED": [
+    "ACA",
+    "Air Canada",
+    "/static/assets/airlines/ACA.png"
+  ],
+
+  // Known airline without a local logo.
+  "NORTH": [
+    "ETD",
+    "Etihad Airways",
+    null
+  ],
+
+  // Test Air Canada Rouge branding.
+  "WOBBLE": [
+    "ROU",
+    "Air Canada Rouge",
+    "/static/assets/airlines/ROU.png"
+  ],
+
+  "JUMP": [
+    "UAE",
+    "Emirates",
+    "/static/assets/airlines/UAE.png"
+  ],
+
+  // Private aircraft scenario.
+  "NEW": [
+    null,
+    null,
+    null
+  ],
+
+  "LEAVE": [
+    "QTR",
+    "Qatar Airways",
+    "/static/assets/airlines/QTR.png"
+  ],
+
+  "ENTER": [
+    "POE",
+    "Porter Airlines",
+    "/static/assets/airlines/POE.png"
+  ],
+
+  // Unknown operator scenario.
+  "NODIR": [
+    null,
+    null,
+    null
+  ],
+
+  // Intentionally broken logo path.
+  // The actual Lufthansa logo is DLH.png.
+  // Verify that the frontend falls back correctly.
+  "REPEAT": [
+    "DLH",
+    "Lufthansa",
+    "/static/assets/airlines/DLH.jpeg"
+  ],
+
+  "STALE": [
+    null,
+    null,
+    null
+  ],
+
+  "GONE": [
+    null,
+    null,
+    null
+  ]
+};
+
+
+// Airport information for simulated routes.
+// Format: [IATA airport code, city].
+const MOCK_AIRPORTS = {
+
+  "CYYZ": ["YYZ", "Toronto"],
+
+  "KORD": ["ORD", "Chicago"],
+
+  "CYUL": ["YUL", "Montreal"],
+
+  "CYVR": ["YVR", "Vancouver"],
+
+  "OMAA": ["AUH", "Abu Dhabi"],
+
+  "MMPR": ["PVR", "Puerto Vallarta"],
+
+  "OMDB": ["DXB", "Dubai"],
+
+  "OTHH": ["DOH", "Doha"],
+
+  "CYOW": ["YOW", "Ottawa"],
+
+  "EDDF": ["FRA", "Frankfurt"]
+};
+
+
+// Simulated routes.
+// Format: [origin ICAO, destination ICAO].
+const MOCK_ROUTES = {
+
+  "CRUISE": ["KORD", "CYYZ"],
+
+  "TURN": ["CYYZ", "CYUL"],
+
+  "SPEED": ["CYYZ", "CYVR"],
+
+  "NORTH": ["OMAA", "CYYZ"],
+
+  "WOBBLE": ["MMPR", "CYYZ"],
+
+  "JUMP": ["OMDB", "CYYZ"],
+
+  "NEW": null,
+
+  "LEAVE": ["CYYZ", "OTHH"],
+
+  "ENTER": ["CYOW", "CYYZ"],
+
+  "NODIR": null,
+
+  "REPEAT": ["EDDF", "CYYZ"],
+
+  // Intentionally provide a route with stale position data
+  // to verify that the frontend rejects it.
+  "STALE": ["CYOW", "CYYZ"],
+
+  "GONE": null
+
+};
+
+
+// Generate route data using the backend's route structure.
+function createMockRoute(name) {
+
+  const route = MOCK_ROUTES[name];
+
+  if (!route) return null;
+
+
+  const [origin, destination] = route;
+
+  const originAirport = MOCK_AIRPORTS[origin];
+
+  const destinationAirport = MOCK_AIRPORTS[destination];
+
+
+  if (!originAirport || !destinationAirport) {
+
+    return null;
+  }
+
+
+  return {
+
+    origin: {
+
+      icao: origin,
+
+      code: originAirport[0],
+
+      city: originAirport[1]
+    },
+
+    destination: {
+
+      icao: destination,
+
+      code: destinationAirport[0],
+
+      city: destinationAirport[1]
+    },
+
+    direction:
+
+      destination === "CYYZ"
+
+        ? "arrival"
+
+        : "departure",
+
+    source: "mock",
+
+    estimated: true
+  };
+}
+
+
 function createMockSource(
   centre,
   halfWidthM,
@@ -290,6 +498,21 @@ function createMockSource(
 
         aircraft_model:
           MOCK_TYPES[MOCK_CODES[name]]?.[1] ?? null,
+
+
+        // Airline identification and branding.
+        airline_icao:
+          MOCK_AIRLINES[name]?.[0] ?? null,
+
+        airline_name:
+          MOCK_AIRLINES[name]?.[1] ?? null,
+
+        airline_logo:
+          MOCK_AIRLINES[name]?.[2] ?? null,
+
+
+        // Estimated route information.
+        route: createMockRoute(name),
 
 
         // Aircraft position.

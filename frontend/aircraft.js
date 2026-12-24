@@ -1,17 +1,24 @@
-// Aircraft markers, freshness and the details panel.
-// Freshness thresholds and motion helpers come from motion.js.
+// Aircraft markers, freshness and aircraft selection.
+// Motion helpers and freshness thresholds come from motion.js.
+// Aircraft details are rendered by panel.js.
 
 
 // Display the full aircraft model and original ICAO type.
 function typeRows(plane) {
 
   const code = typeof plane.aircraft_type === "string"
+
     ? plane.aircraft_type.trim().toUpperCase()
+
     : "";
 
+
   const model = typeof plane.aircraft_model === "string"
+
     ? plane.aircraft_model.trim()
+
     : "";
+
 
   return [
 
@@ -28,65 +35,203 @@ function typeRows(plane) {
 }
 
 
+// Aircraft marker shapes.
 const PLANE_SVG = `<svg viewBox="0 0 40 40" width="40" height="40">
   <path class="plane-shape" d="M20 2c2 0 3 3 3 7v6l14 8v4l-14-5v9l5 4v3l-8-2-8 2v-3l5-4v-9L3 27v-4l14-8V9c0-4 1-7 3-7z"/>
   <path class="diamond-shape" d="M20 9l11 11-11 11L9 20z"/>
 </svg>`;
 
 
+// Initialize the aircraft layer.
 function createAircraftLayer(map) {
 
   const markers = new Map();
 
   let states = new Map();
+
   let lastStamp = -Infinity;
+
   let total = 0;
+
   let selected = null;
 
-  const panel = document.getElementById("details");
-  const title = document.getElementById("details-title");
-  const list = document.getElementById("details-list");
+
+  // Track how far the map has shifted.
+  let mapShift = 0;
+
+
+  const panel =
+    document.getElementById("details");
+
+  const title =
+    document.getElementById("details-title");
+
+
+  // Move the map if the selected aircraft would
+  // otherwise be covered by the right-hand panel.
+  function uncoverAircraft(marker) {
+
+    if (
+
+      !marker ||
+
+      !map.latLngToContainerPoint ||
+
+      !map.getSize ||
+
+      !map.panBy
+
+    ) {
+
+      return;
+    }
+
+
+    const width = map.getSize().x;
+
+
+    const point =
+      map.latLngToContainerPoint(
+        marker.getLatLng()
+      );
+
+
+    // The details panel occupies the right third.
+    // Leave space for the aircraft icon.
+    const visibleRight =
+      (width * 2) / 3 - 32;
+
+
+    // No movement is needed if the aircraft
+    // is already visible.
+    if (point.x <= visibleRight) {
+
+      return;
+    }
+
+
+    const shift = Math.ceil(
+      point.x - visibleRight
+    );
+
+
+    map.panBy(
+
+      [shift, 0],
+
+      {
+        animate: false
+      }
+    );
+
+
+    mapShift += shift;
+  }
+
+
+  // Restore the original map position.
+  function restoreMap() {
+
+    if (mapShift && map.panBy) {
+
+      map.panBy(
+
+        [-mapShift, 0],
+
+        {
+          animate: false
+        }
+      );
+    }
+
+
+    mapShift = 0;
+  }
+
+
+  // app.js refits the map when the viewport changes.
+  // Reset the shift and keep the selected aircraft visible.
+  map.on?.("resize", () => {
+
+    mapShift = 0;
+
+    if (selected !== null && markers.has(selected)) {
+
+      uncoverAircraft(markers.get(selected));
+    }
+  });
 
 
   // Create an aircraft marker.
   function createMarker(plane) {
 
     const marker = L.marker(
+
       [plane.latitude, plane.longitude],
+
       {
         autoPanOnFocus: false,
 
         icon: L.divIcon({
+
           className: "plane",
-          html: PLANE_SVG + '<span class="plane-label"></span>',
+
+          html:
+            PLANE_SVG +
+            '<span class="plane-label"></span>',
+
           iconSize: [48, 48],
+
           iconAnchor: [24, 24],
         }),
       }
+
     ).addTo(map);
 
+
+    // Select an aircraft when its marker is tapped.
     marker.on("click", () => {
 
       selected = plane.icao;
 
+
+      // Open the panel.
       refreshPresentation(Date.now());
+
+
+      // Keep the selected aircraft visible.
+      uncoverAircraft(marker);
+
+
+      // Update markers after the map moves.
+      render();
     });
+
 
     return marker;
   }
 
 
-  // Update existing marker elements without rebuilding the icon.
+  // Update existing marker elements without
+  // rebuilding the aircraft icon.
   function updateMarker(marker, plane, age) {
 
     marker.setZIndexOffset(
-      plane.icao === selected ? 1000 : 0
+
+      plane.icao === selected
+
+        ? 1000
+
+        : 0
     );
 
-    const element = marker.getElement();
 
-    // Prefer heading for aircraft icon orientation.
-    // Fall back to ground track when heading is unavailable.
+    const element =
+      marker.getElement();
+
+
+    // Prefer heading for aircraft orientation.
+    // Fall back to ground track when unavailable.
     const direction = validDirection(plane.heading_deg)
 
       ? plane.heading_deg
@@ -97,24 +242,37 @@ function createAircraftLayer(map) {
 
         : null;
 
+
     element.querySelector("svg").style.transform =
+
       `rotate(${direction ?? 0}deg)`;
 
+
     element.querySelector(".plane-label").textContent =
+
       plane.callsign || plane.icao;
 
+
     element.classList.toggle(
+
       "no-direction",
+
       direction == null
     );
 
+
     element.classList.toggle(
+
       "stale",
+
       age > DIM_AFTER_S
     );
 
+
     element.classList.toggle(
+
       "selected",
+
       plane.icao === selected
     );
   }
@@ -123,96 +281,39 @@ function createAircraftLayer(map) {
   // Display information about the selected aircraft.
   function showDetails(state, now) {
 
-    const plane = state?.plane;
-
-    const age = state
-      ? ageS(state, now)
-      : Infinity;
-
     panel.hidden = selected === null;
 
-    if (selected === null) return;
 
-    list.replaceChildren();
-
-    if (!plane) {
-
-      title.textContent = "Signal lost or out of view";
+    if (selected === null) {
 
       return;
     }
 
 
-    const value = (number, unit) =>
-
-      !Number.isFinite(number)
-
-        ? "Unknown"
-
-        : `${Math.round(number).toLocaleString()}${unit === "°" ? "" : " "}${unit}`;
+    const plane = state?.plane;
 
 
-    const headingKnown =
-      validDirection(plane.heading_deg);
+    // Display callsign in the panel header.
+    title.textContent = plane
 
-    const degrees = headingKnown
+      ? plane.callsign || plane.icao
 
-      ? plane.heading_deg
-
-      : validDirection(plane.track_deg)
-
-        ? plane.track_deg
-
-        : null;
+      : "Signal lost or out of view";
 
 
-    title.textContent =
-      plane.callsign || plane.icao;
+    // Render the aircraft details through panel.js.
+    // The guard also allows older marker-only tests
+    // to run without loading the panel.
+    if (typeof renderPanel === "function") {
 
+      renderPanel(
 
-    // Aircraft identification followed by flight information.
-    const rows = [
+        plane,
 
-      ...typeRows(plane),
+        state ? ageS(state, now) : null,
 
-      ["Registration", plane.registration ?? "Unknown"],
-
-      ["Altitude", value(plane.altitude_ft, "ft")],
-
-      ["Ground speed", value(plane.ground_speed_kt, "kt")],
-
-      [
-        headingKnown ? "Heading" : "Track",
-        value(degrees, "°")
-      ],
-
-      [
-        "Distance",
-
-        !Number.isFinite(plane.distance_nm)
-
-          ? "Unknown"
-
-          : `${plane.distance_nm.toFixed(1)} NM`
-      ],
-    ];
-
-
-    rows.push([
-      "Position",
-      `${positionMode(state, now)} · fix ${Math.round(age)} s old`
-    ]);
-
-
-    for (const [name, text] of rows) {
-
-      const term = document.createElement("dt");
-      const detail = document.createElement("dd");
-
-      term.textContent = name;
-      detail.textContent = text;
-
-      list.append(term, detail);
+        state ? positionMode(state, now) : null
+      );
     }
   }
 
@@ -221,34 +322,45 @@ function createAircraftLayer(map) {
   function move(now) {
 
     const bounds = map.getBounds();
+
     const visible = new Set();
 
     let changed = false;
 
+
     for (const [icao, state] of states) {
+
 
       // Remove aircraft with expired position data.
       if (ageS(state, now) > REMOVE_AFTER_S) {
+
         continue;
       }
 
-      // Calculate the aircraft's current estimated position.
+
+      // Calculate the estimated aircraft position.
       const position = positionAt(state, now);
 
-      // Only display aircraft within the map frame.
+
+      // Only create markers within the map bounds.
       if (!bounds.contains(position)) {
+
         continue;
       }
+
 
       visible.add(icao);
 
+
       const marker = markers.get(icao);
+
 
       if (marker) {
 
         const old = marker.getLatLng();
 
-        // Avoid unnecessary marker position updates.
+
+        // Avoid unnecessary marker updates.
         if (
 
           Math.abs(old.lat - position[0]) > 1e-8 ||
@@ -260,7 +372,9 @@ function createAircraftLayer(map) {
           marker.setLatLng(position);
         }
 
+
       } else {
+
 
         // Create a marker for a newly visible aircraft.
         const newMarker = createMarker({
@@ -272,6 +386,7 @@ function createAircraftLayer(map) {
           longitude: position[1],
         });
 
+
         markers.set(icao, newMarker);
 
         changed = true;
@@ -279,7 +394,8 @@ function createAircraftLayer(map) {
     }
 
 
-    // Remove aircraft that have disappeared or left the map.
+    // Remove aircraft that have disappeared
+    // or moved outside the map bounds.
     for (const [icao, marker] of markers) {
 
       if (!visible.has(icao)) {
@@ -292,30 +408,38 @@ function createAircraftLayer(map) {
       }
     }
 
+
     return changed;
   }
 
 
-  // Refresh labels, colours, counters and details.
-  // This does not run on every animation frame.
+  // Refresh aircraft labels, colours,
+  // counters and the selected details panel.
   function refreshPresentation(now) {
 
     for (const [icao, marker] of markers) {
 
       const state = states.get(icao);
 
+
       updateMarker(
+
         marker,
+
         state.plane,
+
         ageS(state, now)
       );
     }
 
 
     document.getElementById("count").textContent =
+
       markers.size;
 
+
     document.getElementById("total").textContent =
+
       total;
 
 
@@ -332,6 +456,7 @@ function createAircraftLayer(map) {
   }
 
 
+  // Update both motion and presentation.
   function render() {
 
     const now = Date.now();
@@ -345,6 +470,7 @@ function createAircraftLayer(map) {
   // Aircraft animation loop.
   let lastFrame = -Infinity;
 
+
   function frame(time) {
 
     // Target approximately 30 FPS on a 60 Hz display.
@@ -352,7 +478,9 @@ function createAircraftLayer(map) {
 
       lastFrame = time;
 
+
       const now = Date.now();
+
 
       if (move(now)) {
 
@@ -360,8 +488,10 @@ function createAircraftLayer(map) {
       }
     }
 
+
     requestAnimationFrame(frame);
   }
+
 
   requestAnimationFrame(frame);
 
@@ -373,7 +503,16 @@ function createAircraftLayer(map) {
 
       selected = null;
 
-      refreshPresentation(Date.now());
+
+      // Hide the panel before resetting the map.
+      panel.hidden = true;
+
+
+      // Return to the original tracking position.
+      restoreMap();
+
+
+      render();
     });
 
 
@@ -390,6 +529,7 @@ function createAircraftLayer(map) {
 
         throw new Error("Invalid aircraft snapshot");
       }
+
 
       const fetchedAt =
         Date.parse(data.last_updated);
@@ -420,6 +560,7 @@ function createAircraftLayer(map) {
             !plane.icao
 
           ) {
+
             continue;
           }
 
@@ -445,14 +586,17 @@ function createAircraftLayer(map) {
 
         states = next;
 
+
         total = Number.isFinite(data.aircraft_count)
 
           ? data.aircraft_count
 
           : next.size;
 
+
         lastStamp = fetchedAt;
       }
+
 
       render();
     },

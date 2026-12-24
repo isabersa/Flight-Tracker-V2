@@ -1,6 +1,7 @@
 from aircraft_types import identify
 from api_client import ADSBClient
 from airlines import airline_details
+from routes import lookup_route
 
 
 def normalize_aircraft(raw):
@@ -33,14 +34,14 @@ def normalize_aircraft(raw):
 
 
     # Clean aircraft identification.
-    callsign = (raw.get("flight") or "").strip()
+    original_callsign = (raw.get("flight") or "").strip()
     registration = (raw.get("r") or "").strip()
 
     # Identify the operator using the original ADS-B callsign.
-    airline = airline_details(callsign)
+    airline = airline_details(original_callsign)
 
     # Fall back to registration or ICAO address for display.
-    callsign = callsign or registration or icao.upper()
+    callsign = original_callsign or registration or icao.upper()
 
 
     # Identify the aircraft manufacturer and model.
@@ -74,8 +75,8 @@ def normalize_aircraft(raw):
     )
 
 
-    # Return normalized aircraft data.
-    return {
+    # Construct normalized aircraft data.
+    plane = {
 
         "icao": icao,
 
@@ -123,6 +124,21 @@ def normalize_aircraft(raw):
 
         "emergency": raw.get("emergency")
     }
+
+
+    # Identify the estimated flight route.
+    # Only use an original ADS-B callsign.
+    # Never use a fallback registration or ICAO address.
+    plane["route"] = (
+        lookup_route(plane)
+        if original_callsign
+        and not on_ground
+        and altitude is not None
+        else None
+    )
+
+
+    return plane
 
 
 def process_aircraft(raw_aircraft, include_ground=False):

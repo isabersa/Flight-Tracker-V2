@@ -1,3 +1,26 @@
+/* ==================================================
+   APPLICATION COLOURS AND DIMENSIONS
+   ================================================== */
+
+:root {
+  --map-background: #141819;
+  --panel-background: #101518;
+  --card-background: #1c2428;
+
+  --text-primary: #f2f4f5;
+  --text-secondary: #a4afb6;
+
+  --accent: #ffc233;
+  --border-colour: #343d42;
+
+  --details-width: 33.333333%;
+}
+
+
+/* ==================================================
+   GLOBAL LAYOUT
+   ================================================== */
+
 html,
 body,
 #map {
@@ -6,21 +29,31 @@ body,
   margin: 0;
 }
 
+
 body {
-  font-family: system-ui, sans-serif;
-  background: #141819;
-  color: #e4e8eb;
+  font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+
+  background: var(--map-background);
+  color: var(--text-primary);
+
   overflow: hidden;
 }
 
 
-/* Map background */
-#map {
-  background: #141819;
+[hidden] {
+  display: none !important;
 }
 
 
-/* Fixed map: no navigation cursor */
+/* ==================================================
+   MAP
+   ================================================== */
+
+#map {
+  background: var(--map-background);
+}
+
+
 .leaflet-container {
   cursor: default;
 }
@@ -29,11 +62,13 @@ body {
 /* Selected geographical labels */
 .map-label {
   color: #939da3;
+
   font-size: 12px;
   font-weight: 500;
 
   text-align: center;
   white-space: nowrap;
+
   pointer-events: none;
 
   text-shadow:
@@ -42,9 +77,13 @@ body {
 }
 
 
-/* Floating status panel */
+/* ==================================================
+   TRACKING STATUS
+   ================================================== */
+
 #status {
   position: fixed;
+
   top: 12px;
   right: 12px;
 
@@ -54,9 +93,9 @@ body {
   padding: 14px 16px;
 
   background: rgba(16, 21, 24, 0.94);
-  color: #e4e8eb;
+  color: var(--text-primary);
 
-  border: 1px solid #343d42;
+  border: 1px solid var(--border-colour);
   border-radius: 8px;
 
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
@@ -74,7 +113,6 @@ body {
 }
 
 
-/* Aircraft counter */
 #count {
   font-size: 2rem;
   font-weight: 600;
@@ -82,15 +120,13 @@ body {
 }
 
 
-/* Update timestamp */
 #updated {
-  color: #a4afb6;
+  color: var(--text-secondary);
 }
 
 
-/* Connection status */
 #message {
-  color: #a4afb6;
+  color: var(--text-secondary);
   font-size: 12px;
 }
 
@@ -110,7 +146,10 @@ body {
 }
 
 
-/* Map attribution */
+/* ==================================================
+   MAP ATTRIBUTION
+   ================================================== */
+
 .leaflet-container .leaflet-control-attribution {
   background: rgba(16, 21, 24, 0.85);
   color: #929da5;
@@ -123,16 +162,20 @@ body {
 }
 
 
-/* Aircraft markers:
-   48px touch target around a 40px icon */
+/* ==================================================
+   AIRCRAFT MARKERS
+   ================================================== */
 
 .plane svg {
   display: block;
+
   margin: 4px;
 
-  fill: #ffc233;
-  stroke: #141819;
+  fill: var(--accent);
+  stroke: var(--map-background);
   stroke-width: 1.5;
+
+  transform-origin: center;
 }
 
 
@@ -143,6 +186,8 @@ body {
   left: 50%;
 
   transform: translateX(-50%);
+
+  color: var(--text-primary);
 
   font-size: 11px;
   white-space: nowrap;
@@ -155,7 +200,6 @@ body {
 }
 
 
-/* Aircraft with unknown direction */
 .diamond-shape,
 .plane.no-direction .plane-shape {
   display: none;
@@ -167,96 +211,751 @@ body {
 }
 
 
-/* Selected aircraft */
 .plane.selected svg {
-  fill: #fff;
+  fill: #ffffff;
 }
 
 
-/* Stale aircraft */
 .plane.stale {
   opacity: 0.4;
 }
 
 
-/* Selected aircraft details panel */
+/* ==================================================
+   RIGHT-HAND AIRCRAFT PANEL
+   ================================================== */
+
 #details {
   position: fixed;
-  left: 12px;
-  bottom: 12px;
 
-  z-index: 1001;
+  top: 0;
+  right: 0;
+  bottom: 0;
 
-  width: 270px;
-  max-width: calc(100vw - 58px);
+  z-index: 1002;
 
-  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
 
-  background: rgba(16, 21, 24, 0.96);
+  width: var(--details-width);
 
-  border: 1px solid #343d42;
-  border-radius: 8px;
+  box-sizing: border-box;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background: var(--panel-background);
+  color: var(--text-primary);
+
+  border-left: 1px solid var(--border-colour);
+
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.25);
+
+  scrollbar-width: thin;
 }
 
 
-/* Aircraft callsign */
-#details h2 {
-  margin: 0 48px 10px 0;
-  font-size: 18px;
+#details *,
+#details *::before,
+#details *::after {
+  box-sizing: border-box;
 }
 
 
-/* Aircraft information grid */
-#details dl {
-  display: grid;
-
-  grid-template-columns: auto minmax(0, 1fr);
-
-  gap: 4px 12px;
-
-  margin: 0;
-
-  font-size: 13px;
-}
-
-
-/* Information labels */
-#details dt {
-  color: #a4afb6;
-}
-
-
-/* Information values */
+#details h2,
+#details h3,
+#details p,
+#details figure,
+#details dl,
 #details dd {
-  overflow-wrap: break-word;
-
   margin: 0;
-
-  text-align: right;
 }
 
 
-/* Highlight the full aircraft model name */
-#details dd:first-of-type {
+#details-body {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1 0 auto;
+}
+
+
+#details-body > * {
+  flex-shrink: 0;
+}
+
+
+/* ==================================================
+   AIRLINE AND FLIGHT HEADER
+   ================================================== */
+
+#details header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-shrink: 0;
+
+  gap: clamp(6px, 0.8vw, 14px);
+
+  padding:
+    clamp(8px, 1.8vh, 18px)
+    clamp(10px, 1.2vw, 20px);
+
+  border-bottom: 1px solid var(--border-colour);
+}
+
+
+.flight-identification {
+  flex: 1;
+  min-width: 0;
+}
+
+
+/* Flight callsign */
+#details-title {
   color: #ffffff;
-  font-weight: 600;
+
+  font-size: clamp(22px, 2.4vw, 36px);
+  font-weight: 700;
+
+  line-height: 1.15;
+
+  overflow-wrap: anywhere;
 }
 
 
-/* Close button */
+/* Airline name */
+#details-airline {
+  margin-top: 4px !important;
+
+  color: #d3d9dc;
+
+  font-size: clamp(15px, 1.6vw, 24px);
+  font-weight: 500;
+
+  line-height: 1.3;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* Finger-sized close button */
 #details-close {
-  position: absolute;
-  top: 4px;
-  right: 4px;
+  flex: 0 0 48px;
 
   width: 48px;
   height: 48px;
 
-  border: 0;
-  background: none;
+  padding: 0;
 
-  color: inherit;
-  font-size: 26px;
+  border: 0;
+  border-radius: 6px;
+
+  background: transparent;
+  color: var(--text-secondary);
+
+  font-size: 30px;
 
   cursor: pointer;
+}
+
+
+#details-close:hover,
+#details-close:focus-visible {
+  background: var(--card-background);
+  color: #ffffff;
+}
+
+
+/* ==================================================
+   AIRCRAFT PHOTOGRAPH
+   ================================================== */
+
+#details figure {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: clamp(80px, 18vh, 220px);
+
+  overflow: hidden;
+
+  background: #202a30;
+
+  border-bottom: 1px solid var(--border-colour);
+}
+
+
+/* Reduce unused space when no photo is available. */
+#details figure:has(#aircraft-photo[hidden]) {
+  height: clamp(55px, 12vh, 120px);
+}
+
+
+#photo-placeholder {
+  color: var(--text-secondary);
+
+  font-size: clamp(12px, 1.4vw, 18px);
+}
+
+
+/* Preserve the aircraft photograph's aspect ratio. */
+#aircraft-photo {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+
+/* Aircraft photograph attribution */
+#photo-credit {
+  position: absolute;
+
+  right: 0;
+  bottom: 0;
+
+  padding: 3px 6px;
+
+  max-width: 100%;
+
+  background: rgba(0, 0, 0, 0.7);
+  color: #ffffff;
+
+  font-size: 10px;
+}
+
+
+#photo-credit:empty,
+#aircraft-photo[hidden] + #photo-credit {
+  display: none;
+}
+
+
+/* ==================================================
+   AIRCRAFT IDENTIFICATION
+   ================================================== */
+
+.aircraft-identification {
+  padding:
+    clamp(10px, 1.8vh, 18px)
+    clamp(10px, 1.5vw, 22px);
+}
+
+
+/* Aircraft model remains the primary headline. */
+#details-model {
+  color: var(--accent);
+
+  font-size: clamp(20px, 2.5vw, 38px);
+  font-weight: 700;
+
+  line-height: 1.15;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ICAO type and registration */
+#details-maker {
+  margin-top: 5px !important;
+
+  color: var(--text-secondary);
+
+  font-size: clamp(12px, 1.3vw, 18px);
+
+  line-height: 1.4;
+}
+
+
+/* ==================================================
+   ESTIMATED FLIGHT ROUTE
+   ================================================== */
+
+.flight-route {
+  margin:
+    0
+    clamp(8px, 1.3vw, 20px)
+    12px;
+
+  padding:
+    clamp(8px, 1.5vh, 15px)
+    clamp(8px, 1vw, 16px);
+
+  background: var(--card-background);
+
+  border: 1px solid var(--border-colour);
+  border-radius: 7px;
+}
+
+
+/* Route section heading */
+#route-heading {
+  color: var(--text-secondary);
+
+  font-size: clamp(11px, 1.1vw, 15px);
+  font-weight: 600;
+
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+
+/* Origin, direction arrow and destination */
+#route-known {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: clamp(5px, 1vw, 16px);
+
+  margin-top: 10px;
+}
+
+
+.route-airport {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 3px;
+}
+
+
+.route-origin {
+  text-align: left;
+}
+
+
+.route-destination {
+  text-align: right;
+}
+
+
+/* Origin and destination labels */
+.route-airport-label {
+  color: var(--text-secondary);
+
+  font-size: clamp(10px, 1vw, 13px);
+  font-weight: 500;
+}
+
+
+/* Prominent airport codes */
+#route-origin-code,
+#route-destination-code {
+  color: #ffffff;
+
+  font-size: clamp(22px, 3vw, 44px);
+  font-weight: 700;
+
+  line-height: 1.1;
+}
+
+
+/* Airport cities */
+#route-origin-city,
+#route-destination-city {
+  color: var(--text-secondary);
+
+  font-size: clamp(11px, 1.2vw, 17px);
+
+  line-height: 1.3;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* Route direction */
+.route-arrow {
+  color: var(--accent);
+
+  font-size: clamp(22px, 2.8vw, 40px);
+
+  font-weight: 600;
+
+  line-height: 1;
+}
+
+
+/* Unknown route fallback */
+#route-unknown {
+  margin-top: 7px;
+
+  color: var(--text-primary);
+
+  font-size: clamp(16px, 1.6vw, 24px);
+  font-weight: 600;
+}
+
+
+/* ==================================================
+   FLIGHT TELEMETRY
+   ================================================== */
+
+.flight-telemetry {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 8px;
+
+  padding:
+    0
+    clamp(8px, 1.3vw, 20px)
+    12px;
+}
+
+
+/* Individual telemetry card */
+.flight-telemetry > div {
+  min-width: 0;
+
+  padding:
+    clamp(8px, 1.5vh, 16px)
+    clamp(7px, 1vw, 14px);
+
+  background: var(--card-background);
+
+  border: 1px solid #29343a;
+  border-radius: 7px;
+}
+
+
+/* Telemetry labels */
+#details dt {
+  color: var(--text-secondary);
+
+  font-size: clamp(11px, 1.1vw, 16px);
+  font-weight: 500;
+
+  line-height: 1.3;
+}
+
+
+/* Telemetry values */
+#details dd {
+  margin-top: 5px;
+
+  color: #ffffff;
+
+  font-size: clamp(16px, 2vw, 30px);
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+
+  line-height: 1.2;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   POSITION INFORMATION
+   ================================================== */
+
+#details-position {
+  padding:
+    10px
+    clamp(10px, 1.5vw, 22px);
+
+  color: var(--text-secondary);
+
+  font-size: clamp(11px, 1.1vw, 16px);
+
+  line-height: 1.5;
+
+  border-top: 1px solid var(--border-colour);
+}
+
+
+/* ==================================================
+   AIRCRAFT EMERGENCY
+   ================================================== */
+
+#details-alert {
+  margin:
+    0
+    clamp(10px, 1.5vw, 22px)
+    12px !important;
+
+  padding: 10px;
+
+  color: #ff8a80;
+
+  background: rgba(255, 85, 85, 0.1);
+
+  border: 1px solid rgba(255, 85, 85, 0.3);
+  border-radius: 6px;
+
+  font-size: clamp(12px, 1.4vw, 18px);
+  font-weight: 600;
+}
+
+
+#details-alert:empty {
+  display: none;
+}
+
+
+/* ==================================================
+   LARGE BOTTOM AIRLINE BRANDING
+   ================================================== */
+
+.airline-branding {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  margin-top: auto;
+
+  padding: clamp(10px, 1.5vw, 22px);
+}
+
+
+/* Large logo container */
+#logo-box {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 520px;
+
+  height: clamp(85px, 19vh, 210px);
+
+  padding: clamp(8px, 1vw, 16px);
+
+  background: #f4f5f6;
+  color: #202a30;
+
+  border-radius: 8px;
+
+  overflow: hidden;
+}
+
+
+/* Preserve official logo proportions. */
+#airline-logo {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+
+/* Fallback when the logo is unavailable. */
+#logo-code {
+  font-size: clamp(24px, 3vw, 42px);
+  font-weight: 700;
+
+  letter-spacing: 0.05em;
+}
+
+
+/* ==================================================
+   MAP CONTROLS WHEN THE PANEL IS OPEN
+   ================================================== */
+
+body:has(#details:not([hidden])) #status {
+  right: calc(var(--details-width) + 12px);
+}
+
+
+/* Keep attribution visible on the map. */
+body:has(#details:not([hidden])) .leaflet-right {
+  right: var(--details-width);
+}
+
+
+/* ==================================================
+   COMPACT 7-INCH DISPLAY ADJUSTMENTS
+   Optimized starting point for 800 x 480 displays.
+   ================================================== */
+
+@media (max-height: 540px) {
+
+  #details header {
+    padding: 4px 10px;
+  }
+
+
+  #details-title {
+    font-size: 22px;
+  }
+
+
+  #details-airline {
+    font-size: clamp(14px, 1.6vw, 18px);
+  }
+
+
+  #details figure {
+    height: 76px;
+  }
+
+
+  #details figure:has(#aircraft-photo[hidden]) {
+    height: 52px;
+  }
+
+
+  .aircraft-identification {
+    padding: 6px 10px;
+  }
+
+
+  #details-model {
+    font-size: clamp(20px, 2.2vw, 28px);
+  }
+
+
+  #details-maker {
+    margin-top: 3px !important;
+
+    font-size: 12px;
+  }
+
+
+  /* Compact route card */
+  .flight-route {
+    margin: 0 8px 6px;
+
+    padding: 6px 8px;
+  }
+
+
+  #route-heading {
+    font-size: 10px;
+  }
+
+
+  #route-known {
+    margin-top: 5px;
+
+    gap: 5px;
+  }
+
+
+  .route-airport {
+    gap: 2px;
+  }
+
+
+  .route-airport-label {
+    font-size: 10px;
+  }
+
+
+  #route-origin-code,
+  #route-destination-code {
+    font-size: clamp(22px, 2.8vw, 32px);
+  }
+
+
+  #route-origin-city,
+  #route-destination-city {
+    font-size: 11px;
+  }
+
+
+  .route-arrow {
+    font-size: 24px;
+  }
+
+
+  #route-unknown {
+    margin-top: 4px;
+
+    font-size: 16px;
+  }
+
+
+  /* Compact telemetry */
+  .flight-telemetry {
+    gap: 5px;
+
+    padding: 0 8px 6px;
+  }
+
+
+  .flight-telemetry > div {
+    padding: 5px 7px;
+  }
+
+
+  #details dt {
+    font-size: 11px;
+  }
+
+
+  #details dd {
+    margin-top: 3px;
+
+    font-size: clamp(16px, 1.8vw, 24px);
+  }
+
+
+  #details-position {
+    padding: 5px 10px;
+
+    font-size: 11px;
+  }
+
+
+  /* Preserve substantial logo space. */
+  .airline-branding {
+    padding: 5px 8px;
+  }
+
+
+  #logo-box {
+    height: 80px;
+
+    padding: 5px;
+  }
+
+
+  #logo-code {
+    font-size: 26px;
+  }
+
+
+  /* Compact map status */
+  #status {
+    width: 150px;
+
+    padding: 8px 10px;
+  }
+
+
+  #status p {
+    font-size: 11px;
+  }
+
+
+  #count {
+    font-size: 1.6rem;
+  }
 }
