@@ -1,5 +1,6 @@
 from aircraft_types import identify
 from api_client import ADSBClient
+from airlines import airline_details
 
 
 def normalize_aircraft(raw):
@@ -35,6 +36,10 @@ def normalize_aircraft(raw):
     callsign = (raw.get("flight") or "").strip()
     registration = (raw.get("r") or "").strip()
 
+    # Identify the operator using the original ADS-B callsign.
+    airline = airline_details(callsign)
+
+    # Fall back to registration or ICAO address for display.
     callsign = callsign or registration or icao.upper()
 
 
@@ -83,6 +88,12 @@ def normalize_aircraft(raw):
         "aircraft_manufacturer": manufacturer,
 
         "aircraft_model": model,
+
+        "airline_icao": airline["airline_icao"],
+
+        "airline_name": airline["airline_name"],
+
+        "airline_logo": airline["airline_logo"],
 
         "latitude": latitude,
 

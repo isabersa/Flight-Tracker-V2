@@ -41,3 +41,6 @@ dist/
 
 # JavaScript dependencies
 node_modules/
+
+# Local airline logo assets
+/frontend/assets/airlines/
