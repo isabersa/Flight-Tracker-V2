@@ -1015,3 +1015,44 @@ body:has(#details:not([hidden])) .leaflet-right {
   max-width: 100%;
   object-fit: contain;
 }
+
+/* Resume a completed tracking session */
+#resume-tracking {
+  display: block;
+
+  width: 100%;
+  min-height: 44px;
+
+  margin-top: 12px;
+  padding: 8px;
+
+  border: 0;
+  border-radius: 6px;
+
+  background: #ffc233;
+  color: #141819;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  touch-action: manipulation;
+}
+
+
+#resume-tracking[hidden] {
+  display: none;
+}
+
+
+#resume-tracking:hover {
+  background: #ffd166;
+}
+
+
+#resume-tracking:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

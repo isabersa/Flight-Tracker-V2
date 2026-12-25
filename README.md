@@ -47,6 +47,10 @@ rate-limit protection, and controlled polling sessions.
 - Configurable session duration and maximum update count.
 - Preservation of the last successful aircraft snapshot during failures.
 - Frontend indicators for API cooldowns, retries, and paused sessions.
+- Touchscreen Resume Tracking button following normal session completion.
+- Session restart without restarting the backend or resetting request history.
+- Protection against simultaneous polling sessions.
+- Resume prevention during mock mode, unresolved API failures, and shutdown.
 
 ### Interactive Flight Map
 
@@ -356,6 +360,22 @@ and local database lookups do not generate additional ADSB.lol requests.
 | MAX_UPDATES | Optional request-attempt limit, 1–900 |
 | MOCK_MODE | Disable external aircraft polling for simulation |
 
+### Resuming Tracking
+
+After a tracking session completes normally, a Resume Tracking
+button appears in the tracking status panel.
+
+Selecting this button starts a new session using the existing
+configuration, aircraft cache, API client, and persistent request
+budget.
+
+Session counters and duration limits are reset, but accumulated API
+request history is retained.
+
+The polling interval applies within each session. A resumed session
+may perform an immediate update, subject to the persistent request
+budget.
+
 The intended production configuration uses a 15-second polling interval
 and a maximum three-hour session.
 
@@ -448,6 +468,7 @@ Mock mode disables backend aircraft API polling.
 | /api/config | Application configuration |
 | /api/aircraft | Cached aircraft information |
 | /api/status | Backend tracking status |
+| POST /api/resume | Restart a normally completed tracking session |
 
 ## Local Image Assets
 

@@ -4,6 +4,8 @@ const ZOOM_OFFSET = 1;
 
 let mockSource = null;
 let planes;
+let resumeInProgress = false;
+let resumeVersion = 0;
 
 
 // Retrieve JSON from the local backend.
@@ -365,16 +367,115 @@ function describePollingStatus(
   };
 }
 
+// Resume tracking after a completed polling session.
+async function resumeTracking() {
 
+  const button =
+    document.getElementById("resume-tracking");
+
+  const message =
+    document.getElementById("message");
+
+
+  // Prevent repeated taps and mock-mode requests.
+  if (resumeInProgress || mockSource || button.hidden) {
+
+    return;
+  }
+
+
+  resumeInProgress = true;
+
+  resumeVersion += 1;
+
+  button.disabled = true;
+
+  button.textContent = "Resuming...";
+
+
+  try {
+
+    const response = await fetch("/api/resume", {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({}),
+
+      cache: "no-store",
+
+      signal: AbortSignal.timeout(5000)
+    });
+
+
+    if (!response.ok) {
+
+      throw new Error(
+        `Resume request returned ${response.status}`
+      );
+    }
+
+
+    message.textContent = "Starting tracking...";
+
+    message.dataset.state = "warning";
+
+
+  } catch (error) {
+
+    console.error(error);
+
+    message.textContent =
+      "Unable to resume - checking status";
+
+    message.dataset.state = "warning";
+
+
+  } finally {
+
+    resumeVersion += 1;
+
+    resumeInProgress = false;
+
+    button.hidden = true;
+
+    button.disabled = false;
+
+    button.textContent = "Resume tracking";
+  }
+}
+
+// Refresh aircraft data and connection status.
 // Refresh aircraft data and connection status.
 async function refreshStatus() {
 
   const message = document.getElementById("message");
 
+  const button = document.getElementById("resume-tracking");
+
+  const version = resumeVersion;
+
 
   try {
 
     const data = await getAircraft();
+
+
+    // Ignore responses received during a session restart.
+    if (
+
+      resumeInProgress ||
+
+      version !== resumeVersion
+
+    ) {
+
+      return;
+    }
+
 
     planes.update(data);
 
@@ -406,20 +507,45 @@ async function refreshStatus() {
     message.dataset.state = status.state;
 
 
+    // Only display the button when the backend allows it.
+    button.hidden =
+
+      Boolean(mockSource) ||
+
+      data.can_resume !== true;
+
+
   } catch (error) {
 
     console.error(error);
+
+
+    if (
+
+      resumeInProgress ||
+
+      version !== resumeVersion
+
+    ) {
+
+      return;
+    }
+
+
+    button.hidden = true;
 
     message.textContent =
       "Can't reach the local server.";
 
     message.dataset.state = "error";
+
+
+  } finally {
+
+    // Schedule the next local cache request.
+    // Requests never overlap.
+    setTimeout(refreshStatus, REFRESH_MS);
   }
-
-
-  // Schedule the next local cache request.
-  // Requests never overlap.
-  setTimeout(refreshStatus, REFRESH_MS);
 }
 
 
@@ -480,6 +606,10 @@ async function start() {
     // Initialize the aircraft layer.
     planes = createAircraftLayer(map);
 
+    // Connect the Resume Tracking button.
+    document.getElementById("resume-tracking")
+
+      .addEventListener("click", resumeTracking);
 
     // Begin refreshing aircraft data.
     refreshStatus();

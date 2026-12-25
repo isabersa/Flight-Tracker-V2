@@ -8,7 +8,7 @@ import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -35,6 +35,61 @@ def set_polling_state(app, status, reason=None):
 
     app.state.polling_reason = reason
 
+def can_resume_polling(app):
+
+    """Allow a fresh session only after normal completion."""
+
+    state = app.state
+
+    task = state.polling_task
+
+    return (
+
+        not state.mock_mode
+
+        and not state.stop_event.is_set()
+
+        and not state.polling_active
+
+        and task is not None
+
+        and task.done()
+
+        and state.polling_status == "paused"
+
+        and state.polling_reason in (
+            "session_duration",
+            "update_limit"
+        )
+
+        and state.tracker.get_snapshot().get(
+            "failure_kind"
+        ) is None
+    )
+
+
+def start_polling_session(app):
+
+    """Start a new session without replacing the tracker."""
+
+    state = app.state
+
+    state.updates_attempted = 0
+
+    state.next_poll_at = None
+
+    state.session_ends_at = None
+
+    state.polling_active = True
+
+
+    set_polling_state(app, "initializing")
+
+
+    state.polling_task = asyncio.create_task(
+
+        poll(app, state.stop_event)
+    )
 
 def polling_info(app):
 
@@ -55,6 +110,8 @@ def polling_info(app):
         "updates_attempted": app.state.updates_attempted,
 
         "max_updates": app.state.max_updates,
+
+        "can_resume": can_resume_polling(app),
     }
 
 
@@ -432,7 +489,11 @@ async def lifespan(app):
 
     app.state.mock_mode = mock_mode
 
-    app.state.polling_active = not mock_mode
+    app.state.polling_active = False
+
+    app.state.stop_event = stop_event
+
+    app.state.polling_task = None
 
 
     set_polling_state(
@@ -443,14 +504,9 @@ async def lifespan(app):
     )
 
 
-    task = (
+    if not mock_mode:
 
-        None if mock_mode
-
-        else asyncio.create_task(
-            poll(app, stop_event)
-        )
-    )
+        start_polling_session(app)
 
 
     try:
@@ -466,7 +522,9 @@ async def lifespan(app):
 
             # Wait for any current HTTP request to finish before
             # closing the shared HTTP session.
-            if task:
+            task = app.state.polling_task
+
+            if task is not None:
 
                 await task
 
@@ -591,3 +649,37 @@ async def status():
 
 
     return snapshot
+
+
+
+# Start a fresh tracking session after normal completion.
+@app.post("/api/resume", status_code=202)
+async def resume(request: Request):
+
+    content_type = request.headers.get("content-type", "")
+
+
+    if content_type.split(";", 1)[0].strip().lower() != "application/json":
+
+        raise HTTPException(
+
+            status_code=415,
+
+            detail="Send an application/json request."
+        )
+
+
+    if not can_resume_polling(app):
+
+        raise HTTPException(
+
+            status_code=409,
+
+            detail="Tracking cannot be resumed in the current state."
+        )
+
+
+    start_polling_session(app)
+
+
+    return polling_info(app)
