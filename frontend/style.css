@@ -959,3 +959,59 @@ body:has(#details:not([hidden])) .leaflet-right {
     font-size: 1.6rem;
   }
 }
+
+/* Hide distance and position freshness in aircraft details */
+#details-position {
+  display: none;
+}
+
+/* Reduce vertical spacing in the aircraft details panel */
+
+#details > header {
+  padding: 10px 16px;
+}
+
+.aircraft-identification {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.flight-route {
+  padding: 10px 14px;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.flight-telemetry {
+  gap: 6px;
+}
+
+.flight-telemetry > div {
+  padding: 8px 12px;
+  min-height: 0;
+}
+
+.airline-branding {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  margin-top: 0;
+}
+
+/* Full-width airline logo container */
+.airline-branding {
+  width: 100%;
+  padding-left: 16px;
+  padding-right: 16px;
+  box-sizing: border-box;
+}
+
+#logo-box {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+#airline-logo {
+  max-width: 100%;
+  object-fit: contain;
+}
