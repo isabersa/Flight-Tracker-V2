@@ -302,3 +302,70 @@ def test_budget_status_without_request(setup_tracker):
     }
 
     client.fetch_aircraft.assert_not_called()
+
+
+
+# Tests 14–15: Recover from incomplete or invalid API responses.
+@pytest.mark.parametrize(
+    "error",
+    [
+        requests.exceptions.ChunkedEncodingError(
+            "Incomplete HTTP response"
+        ),
+
+        requests.exceptions.JSONDecodeError(
+            "Invalid JSON response",
+            "{",
+            1
+        )
+    ]
+)
+def test_corrupted_response_recovery(
+    setup_tracker,
+    error
+):
+
+    tracker, client = setup_tracker
+
+    # Establish a valid cached aircraft snapshot.
+    assert tracker.update() is True
+
+    before = tracker.get_snapshot()
+
+
+    # Simulate a corrupted API response.
+    client.fetch_aircraft.side_effect = error
+
+    assert tracker.update() is False
+
+    after = tracker.get_snapshot()
+
+    assert after["aircraft"] == before["aircraft"]
+
+    assert after["last_updated"] == before["last_updated"]
+
+    assert after["failure_kind"] == "retryable"
+
+    assert after["failure_reason"] == "network"
+
+    assert after["retry_delay_seconds"] == 15
+
+    assert after["consecutive_failures"] == 1
+
+
+    # Simulate recovery on the next request.
+    client.fetch_aircraft.side_effect = None
+
+    assert tracker.update() is True
+
+    recovered = tracker.get_snapshot()
+
+    assert recovered["aircraft_count"] == 1
+
+    assert recovered["last_error"] is None
+
+    assert recovered["failure_kind"] is None
+
+    assert recovered["consecutive_failures"] == 0
+
+    assert recovered["retry_delay_seconds"] is None

@@ -438,3 +438,67 @@ def test_mock_mode_uses_no_live_budget(monkeypatch):
 
 
     tracker.close.assert_called_once()
+
+
+
+# Test 10: Successful updates reset provider cooldown counting.
+def test_separate_provider_cooldowns(monkeypatch):
+
+    deferred = outcome(
+
+        success=False,
+
+        kind="deferred",
+
+        reason="provider_cooldown",
+
+        retry_at=time.time() + 120
+    )
+
+
+    app, tracker, waits, states = run_poll(
+
+        monkeypatch,
+
+        [
+            deferred,
+            outcome(),
+            deferred,
+            outcome()
+        ],
+
+        max_updates=4
+    )
+
+
+    # All four updates must be attempted.
+    assert tracker.calls == 4
+
+
+    # Both cooldown periods must be respected.
+    assert len(waits) == 3
+
+    assert 115 <= waits[0] <= 121
+
+    assert waits[1] == 15
+
+    assert 115 <= waits[2] <= 121
+
+
+    assert states[0] == (
+        "waiting",
+        "provider_cooldown"
+    )
+
+    assert states[2] == (
+        "waiting",
+        "provider_cooldown"
+    )
+
+
+    # Polling should finish normally.
+    assert app.state.polling_active is False
+
+    assert app.state.polling_status == "paused"
+
+    assert app.state.polling_reason == "update_limit"

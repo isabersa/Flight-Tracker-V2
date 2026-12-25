@@ -206,7 +206,9 @@ class FlightTracker:
         # Temporary network problems.
         except (
             requests.exceptions.Timeout,
-            requests.exceptions.ConnectionError
+            requests.exceptions.ConnectionError,
+            requests.exceptions.ChunkedEncodingError,
+            requests.exceptions.JSONDecodeError
         ) as error:
 
             return self._record_failure(

@@ -137,9 +137,7 @@ async def poll(app, stop_event):
                 tracker.update
             )
 
-
             snapshot = tracker.get_snapshot()
-
 
             # Successful aircraft update.
             if success:
@@ -149,6 +147,7 @@ async def poll(app, stop_event):
                     "ready"
                 )
 
+                provider_deferrals = 0
                 delay = tracker.poll_interval
 
 
