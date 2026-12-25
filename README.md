@@ -32,6 +32,22 @@ standalone Raspberry Pi with a 7-inch touchscreen display.
 - Position freshness monitoring and stale aircraft removal.
 - Backend caching to minimize external API requests.
 
+### API Request Management
+
+The backend includes persistent API request accounting, automatic
+rate-limit protection, and controlled polling sessions.
+
+- SQLite-based request history that survives application restarts.
+- Rolling request limits across multiple time windows.
+- Request budget validation before external API calls.
+- Automatic cooldown handling following HTTP 429 responses.
+- Support for the provider's Retry-After header.
+- Progressive retry backoff following temporary network failures.
+- Automatic polling termination following authorization failures.
+- Configurable session duration and maximum update count.
+- Preservation of the last successful aircraft snapshot during failures.
+- Frontend indicators for API cooldowns, retries, and paused sessions.
+
 ### Interactive Flight Map
 
 - Leaflet.js geographical map.
@@ -145,6 +161,7 @@ not yet been fully validated.
 | Node.js | JavaScript automated testing |
 | Raspberry Pi OS | Target embedded operating system |
 | Chromium | Target fullscreen kiosk interface |
+| SQLite | Persistent API request accounting |
 | Git | Version control |
 
 ## System Architecture
@@ -231,6 +248,7 @@ Flight-Tracker-V2/
 |   |-- airlines.py
 |   |-- routes.py
 |   |-- api_client.py
+|   |-- request_budget.py
 |   |-- tracker.py
 |   |-- main.py
 |   `-- test_connection.py
@@ -289,8 +307,63 @@ adjusted locally.
 Request estimates assume a single continuously running backend at a
 15-second polling interval. Actual usage may vary.
 
-During development, polling is limited using MAX_UPDATES to avoid
-unnecessary API consumption.
+## API Request Budget
+
+The application enforces conservative rolling request limits below
+the provider allowance configured for this project.
+
+| Time window | Provider allowance | Application limit |
+|---|---:|---:|
+| 30 seconds | 20 | 18 |
+| 1 minute | 120 | 100 |
+| 1 hour | 300 | 270 |
+| 24 hours | 1,000 | 900 |
+
+Provider allowances may change and should be verified independently.
+
+Request history is stored locally in:
+
+    data/request_budget.sqlite3
+
+The database is excluded from Git and persists across backend restarts.
+
+Requests are counted before transmission, including unsuccessful attempts.
+The local budget does not account for requests made outside the application
+or the provider's data-transfer allowance.
+
+### Estimated API Consumption
+
+At a 15-second polling interval:
+
+| Operating duration | Estimated requests |
+|---|---:|
+| 5 minutes | 20 |
+| 15 minutes | 60 |
+| 30 minutes | 120 |
+| 1 hour | 240 |
+| 2 hours | 480 |
+| 3 hours | 720 |
+
+Frontend cache refreshes, aircraft animations, aircraft selection,
+and local database lookups do not generate additional ADSB.lol requests.
+
+### Polling Configuration
+
+| Environment variable | Purpose |
+|---|---|
+| POLL_INTERVAL_SECONDS | External polling interval, minimum 15 seconds |
+| SESSION_DURATION_MINUTES | Maximum session duration, 1–180 minutes |
+| MAX_UPDATES | Optional request-attempt limit, 1–900 |
+| MOCK_MODE | Disable external aircraft polling for simulation |
+
+The intended production configuration uses a 15-second polling interval
+and a maximum three-hour session.
+
+MAX_UPDATES can be left empty for duration-controlled production
+sessions. The persistent request budget remains enforced.
+
+The session duration applies to each application session, while
+the rolling request budget persists across sessions and restarts.
 
 ## Getting Started
 
@@ -465,6 +538,15 @@ The project includes automated backend and frontend tests covering:
 - Route direction validation.
 - Unknown and stale route handling.
 - Aircraft panel presentation.
+- Mach number presentation.
+- Vertical flight status classification.
+- Persistent SQLite request accounting.
+- Rolling request budget enforcement.
+- Request budget integration with the ADS-B API client.
+- HTTP 429 response and cooldown handling.
+- Network failure recovery and retry backoff.
+- Automatic polling session termination.
+- Frontend polling status presentation.
 
 ### Python Tests
 
@@ -544,12 +626,26 @@ subject to their respective licenses.
 ## Project Status
 
 The core flight tracking application, aircraft motion engine, local
-aviation databases, airline branding, and estimated route display are
-implemented and have undergone automated and desktop testing.
+aviation databases, airline branding, representative aircraft photographs,
+estimated routes, and expanded flight telemetry are implemented.
 
-Aircraft photograph collection, Raspberry Pi deployment, touchscreen
-validation, kiosk mode, and physical enclosure development remain
-in progress or pending.
+Persistent API request accounting, rolling request limits, automatic
+retry behaviour, and controlled polling sessions have been implemented.
+
+The request management system has undergone automated testing and
+controlled live API validation, including:
+
+- Successful completion of a 20-request live polling session.
+- Automatic polling termination at the configured request limit.
+- Successful backend restart with persistent request history.
+- Accurate request budget accounting across application sessions.
+
+Network failure recovery and provider rate-limit handling have been
+validated through automated tests.
+
+Raspberry Pi deployment, touchscreen validation, fullscreen kiosk mode,
+hardware performance testing, and physical enclosure development remain
+pending.
 
 ## Author
 

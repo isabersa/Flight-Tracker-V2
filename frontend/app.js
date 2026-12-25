@@ -166,10 +166,211 @@ async function getAircraft() {
 
 
 // Refresh aircraft data and connection status.
+// Convert backend polling states into user-friendly messages.
+function describePollingStatus(
+  data,
+  isMock,
+  nowMs = Date.now(),
+  staleAfterSeconds = 30
+) {
+
+  const updated = Date.parse(data.last_updated);
+
+  const hasData = Number.isFinite(updated);
+
+  const ageSeconds = hasData
+    ? Math.max(0, (nowMs - updated) / 1000)
+    : Infinity;
+
+
+  // Format a retry or cooldown countdown.
+  function retryText() {
+
+    const timestamp = data.next_poll_at ?? data.retry_at;
+
+    if (!Number.isFinite(timestamp)) {
+      return "";
+    }
+
+    const seconds = Math.max(
+      0,
+      Math.ceil(timestamp - nowMs / 1000)
+    );
+
+    if (seconds === 0) {
+      return " · retrying now";
+    }
+
+    const minutes = Math.floor(seconds / 60);
+
+    const remainder = seconds % 60;
+
+    const duration = minutes > 0
+      ? `${minutes}m ${remainder}s`
+      : `${seconds}s`;
+
+    return ` · retry in ${duration}`;
+  }
+
+
+  // Mock mode.
+  if (isMock) {
+
+    return {
+
+      text: hasData && ageSeconds > staleAfterSeconds
+        ? "Mock data - simulated outage"
+        : "Mock data - testing mode",
+
+      state: "warning"
+    };
+  }
+
+
+  // Local budget restriction or provider cooldown.
+  if (data.status === "waiting") {
+
+    const providerCooldown =
+      data.polling_reason === "provider_cooldown";
+
+    return {
+
+      text: (
+
+        providerCooldown
+          ? "API cooldown"
+          : "API budget pause"
+
+      ) + retryText(),
+
+      state: "warning"
+    };
+  }
+
+
+  // Recoverable network or server failure.
+  if (data.status === "retrying") {
+
+    return {
+
+      text: (
+
+        data.polling_reason === "network"
+          ? "Connection interrupted"
+          : "API temporarily unavailable"
+
+      ) + retryText(),
+
+      state: "warning"
+    };
+  }
+
+
+  // Tracking session has ended.
+  if (data.status === "paused") {
+
+    let text = "Tracking session completed";
+
+    if (data.polling_reason === "update_limit") {
+
+      text = "Paused - update limit reached";
+
+    } else if (data.polling_reason === "retry_after_session") {
+
+      text = "Paused - retry exceeds session";
+
+    } else if (data.polling_reason === "stopped") {
+
+      text = "Tracking stopped";
+    }
+
+    return {
+
+      text,
+
+      state: "warning"
+    };
+  }
+
+
+  // Fatal polling failure.
+  if (data.status === "error") {
+
+    let text = "Tracking stopped - check terminal";
+
+    if (data.polling_reason === "authorization") {
+
+      text = "API access denied";
+
+    } else if (
+      data.polling_reason === "repeated_provider_cooldown"
+    ) {
+
+      text = "Stopped - repeated API rate limit";
+    }
+
+    return {
+
+      text,
+
+      state: "error"
+    };
+  }
+
+
+  // Other update errors.
+  if (data.last_error) {
+
+    return {
+
+      text: hasData
+        ? "Update failed - showing cached data"
+        : "Aircraft update failed",
+
+      state: "warning"
+    };
+  }
+
+
+  // Waiting for the first successful snapshot.
+  if (!hasData) {
+
+    return {
+
+      text: "Waiting for aircraft data...",
+
+      state: "warning"
+    };
+  }
+
+
+  // Stale aircraft snapshot.
+  if (ageSeconds > staleAfterSeconds) {
+
+    return {
+
+      text: "Aircraft data is outdated",
+
+      state: "warning"
+    };
+  }
+
+
+  // Normal live tracking.
+  return {
+
+    text: "Data current - positions estimated",
+
+    state: "live"
+  };
+}
+
+
+// Refresh aircraft data and connection status.
 async function refreshStatus() {
 
-  const message =
-    document.getElementById("message");
+  const message = document.getElementById("message");
+
 
   try {
 
@@ -178,68 +379,31 @@ async function refreshStatus() {
     planes.update(data);
 
 
-    if (data.last_updated) {
+    // Display the last successful aircraft update time.
+    const updated = Date.parse(data.last_updated);
 
-      const updated =
-        new Date(data.last_updated);
+    if (Number.isFinite(updated)) {
 
       document.getElementById("updated").textContent =
-        updated.toLocaleTimeString();
-
-
-      const ageSeconds =
-        (Date.now() - updated.getTime()) / 1000;
-
-
-      // Mock simulation status.
-      if (mockSource) {
-
-        message.textContent =
-          ageSeconds > DIM_AFTER_S
-
-            ? "Mock data - simulated outage"
-            : "Mock data - testing mode";
-
-        message.dataset.state = "warning";
-
-
-      // Backend update failure.
-      } else if (data.last_error) {
-
-        message.textContent =
-          "Update failed. Showing cached data.";
-
-        message.dataset.state = "warning";
-
-
-      // Outdated aircraft data.
-      } else if (ageSeconds > DIM_AFTER_S) {
-
-        message.textContent =
-          "Aircraft data is outdated.";
-
-        message.dataset.state = "warning";
-
-
-      // Current aircraft data.
-      } else {
-
-        message.textContent =
-          "Data current - positions estimated";
-
-        message.dataset.state = "live";
-      }
-
-
-    } else {
-
-      message.textContent = data.last_error
-
-        ? "Aircraft update failed."
-        : "Waiting for aircraft data...";
-
-      message.dataset.state = "warning";
+        new Date(updated).toLocaleTimeString();
     }
+
+
+    const status = describePollingStatus(
+
+      data,
+
+      Boolean(mockSource),
+
+      Date.now(),
+
+      DIM_AFTER_S
+    );
+
+
+    message.textContent = status.text;
+
+    message.dataset.state = status.state;
 
 
   } catch (error) {
@@ -254,7 +418,7 @@ async function refreshStatus() {
 
 
   // Schedule the next local cache request.
-  // Requests do not overlap.
+  // Requests never overlap.
   setTimeout(refreshStatus, REFRESH_MS);
 }
 
@@ -340,4 +504,17 @@ async function start() {
 }
 
 
-start();
+// Export the status helper for automated tests.
+if (
+  typeof module !== "undefined" &&
+  module.exports
+) {
+
+  module.exports = {
+    describePollingStatus
+  };
+
+} else {
+
+  start();
+}
