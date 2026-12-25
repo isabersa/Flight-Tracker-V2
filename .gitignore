@@ -44,3 +44,10 @@ node_modules/
 
 # Local airline logo assets
 /frontend/assets/airlines/
+
+# Local aircraft and airline images
+frontend/assets/aircraft/
+frontend/assets/airlines/
+
+# Local image archives
+AircraftPhotos.zip
