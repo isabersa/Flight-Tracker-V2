@@ -204,6 +204,32 @@ function renderRoute(plane, age) {
   );
 }
 
+// Format aircraft Mach number.
+function formatMachNumber(mach) {
+
+  return Number.isFinite(mach) && mach >= 0
+    ? mach.toFixed(2)
+    : "–";
+}
+
+
+// Classify aircraft vertical movement.
+function classifyVerticalMovement(rate) {
+
+  if (!Number.isFinite(rate)) {
+    return "–";
+  }
+
+  if (rate >= 300) {
+    return "Climbing";
+  }
+
+  if (rate <= -300) {
+    return "Descending";
+  }
+
+  return "Level";
+}
 
 // Display the selected aircraft.
 function renderPanel(plane, age, mode) {
@@ -353,8 +379,22 @@ function renderPanel(plane, age, mode) {
   }
 
 
-  // Determine whether the aircraft is climbing or descending.
+    // Aircraft vertical rate.
   const rate = plane.vertical_rate_fpm;
+
+
+  // Aircraft Mach number.
+  panelText(
+    "stat-mach",
+    formatMachNumber(plane.mach)
+  );
+
+
+  // Aircraft vertical movement.
+  panelText(
+    "stat-flight-status",
+    classifyVerticalMovement(rate)
+  );
 
 
   const arrow = rate > 0

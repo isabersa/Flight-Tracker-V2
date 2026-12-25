@@ -526,7 +526,23 @@ function createMockSource(
         // Aircraft motion.
         ground_speed_kt: speedAt(fixT),
 
-        vertical_rate_fpm: 0,
+
+        // Simulated Mach number.
+        mach:
+          name === "NODIR" ? null
+            : name === "CRUISE" ? 0.38
+            : name === "TURN" ? 0.30
+            : name === "SPEED" ? (fixT < 60 ? 0.23 : 0.46)
+            : name === "JUMP" ? 0.27
+            : 0.32,
+
+
+        // Simulated vertical movement.
+        vertical_rate_fpm:
+          name === "TURN" ? 1200
+            : name === "JUMP" ? -832
+            : name === "NODIR" ? null
+            : 0,
 
         track_deg: track,
 

@@ -106,6 +106,8 @@ def normalize_aircraft(raw):
 
         "vertical_rate_fpm": raw.get("baro_rate"),
 
+        "mach": raw.get("mach"),
+
         "track_deg": track,
 
         "heading_deg": heading,
