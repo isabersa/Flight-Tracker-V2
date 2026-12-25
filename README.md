@@ -170,38 +170,7 @@ not yet been fully validated.
 
 ## System Architecture
 
-```text
-                  ADSB.lol API
-                       |
-                       v
-                ADSB API Client
-                       |
-                       v
-             Aircraft Normalization
-                       |
-       +---------------+---------------+
-       |               |               |
-       v               v               v
- Aircraft Types     Airlines         Routes
-       |               |               |
-       +---------------+---------------+
-                       |
-                       v
-                Flight Tracker
-                 Local Cache
-                       |
-                       v
-                FastAPI Server
-                       |
-                       v
-              Browser-based UI
-                       |
-             +---------+---------+
-             |                   |
-             v                   v
-       Leaflet Map         Aircraft Panel
-       Motion Engine       Local Images
-```
+![Flight Tracker V2 System Architecture](docs/images/system-architecture.png)
 
 The backend periodically retrieves live aircraft information and
 normalizes the received ADS-B records.
