@@ -244,6 +244,11 @@ function renderPanel(plane, age, mode) {
   // Clear the panel if the aircraft disappears.
   if (!plane) {
 
+    if (typeof updateFacts === "function") {
+
+      updateFacts(null);
+    }
+
     panelText("details-airline", "");
     panelText("logo-code", "–");
 
@@ -322,6 +327,18 @@ function renderPanel(plane, age, mode) {
     model || code || "Unknown aircraft"
   );
 
+    // Update aircraft-specific facts and stories.
+  if (typeof updateFacts === "function") {
+
+    updateFacts(
+
+      plane,
+
+      code,
+
+      model || code || "Unknown aircraft"
+    );
+  }
 
   // Display ICAO aircraft type and registration.
   panelText(

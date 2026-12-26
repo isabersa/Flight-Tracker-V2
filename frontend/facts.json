@@ -1,0 +1,173 @@
+[
+  {
+    "codes": ["B762", "B763", "B764"],
+    "tag": "Confirmed",
+    "category": "Extraordinary flights",
+    "title": "The Gimli Glider",
+    "text": "In 1983, Air Canada Flight 143, a Boeing 767-200, ran out of fuel after a series of fuel measurement and conversion errors. Its crew glided the airliner to a former military airfield in Gimli, Manitoba. Everyone survived.",
+    "source": "FAA",
+    "url": "https://www.faa.gov/lessonslearned/transportairplane/accidents/CGAUN"
+  },
+  {
+    "codes": ["A332", "A333", "A338", "A339"],
+    "tag": "Confirmed",
+    "category": "Extraordinary flights",
+    "title": "Toronto's Atlantic glider",
+    "text": "In 2001, an Air Transat A330-200 flying from Toronto to Lisbon suffered a fuel leak and eventually lost both engines over the Atlantic. The crew glided roughly 65 nautical miles to an airport in the Azores, where the crew made an emergency landing.",
+    "source": "FAA",
+    "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/C-GITS"
+  },
+  {
+    "codes": ["A318", "A319", "A320", "A321", "A19N", "A20N", "A21N"],
+    "tag": "Confirmed",
+    "category": "Extraordinary flights",
+    "title": "Miracle on the Hudson",
+    "text": "In 2009, a US Airways A320 lost almost all engine thrust after striking birds near New York. The crew brought the aircraft down on the Hudson River instead of a runway. All 155 people aboard survived.",
+    "source": "NTSB",
+    "url": "https://www.ntsb.gov/investigations/Pages/DCA09MA026.aspx"
+  },
+  {
+    "codes": ["B772", "B773", "B77L", "B77W"],
+    "tag": "Unsolved",
+    "category": "Aviation mysteries",
+    "title": "The disappearance of MH370",
+    "text": "In 2014, Malaysia Airlines Flight 370, a Boeing 777-200ER, disappeared while flying from Kuala Lumpur to Beijing. Investigators identified recovered debris, but Malaysia's 2018 safety report could not establish why the flight disappeared. Speculation is not proof.",
+    "source": "ATSB / Malaysian safety investigation",
+    "url": "https://www.atsb.gov.au/mh370-search-overview"
+  },
+  {
+    "codes": ["B741", "B742", "B743", "B744", "B748", "B74S"],
+    "tag": "Confirmed",
+    "category": "Space and aviation",
+    "title": "The jumbo jet that carried a spaceship",
+    "text": "NASA modified two former commercial Boeing 747s to carry space shuttles on top of their fuselages. These unusual aircraft transported orbiters from landing sites back to the Kennedy Space Center.",
+    "source": "NASA",
+    "url": "https://www.nasa.gov/shuttle-carrier-aircraft-recordation/"
+  },
+  {
+    "codes": ["B741", "B742", "B743", "B744", "B748", "B74S"],
+    "tag": "Confirmed",
+    "category": "Mystery and evidence",
+    "title": "TWA 800: claims versus evidence",
+    "text": "The 1996 loss of a Boeing 747-100 inspired rumors that a missile had struck it. After a lengthy investigation, the NTSB concluded that a fuel-tank explosion was the probable cause. Its exact ignition source could not be determined with certainty.",
+    "source": "NTSB",
+    "url": "https://www.ntsb.gov/investigations/Pages/DCA96MA070.aspx"
+  },
+  {
+    "codes": ["B772", "B773", "B77L", "B77W", "B778", "B779"],
+    "tag": "Confirmed",
+    "category": "World records",
+    "title": "Almost an entire day in the air",
+    "text": "In 2005, a Boeing 777-200LR completed a nonstop demonstration flight from Hong Kong to London lasting 22 hours and 42 minutes. It traveled 11,664 nautical miles, setting a commercial-aircraft distance record at the time.",
+    "source": "Boeing historical chronology",
+    "url": "https://www.boeing.com/content/dam/boeing/v2/company/history/pdf/Boeing-Chronology.pdf#page=92"
+  },
+  {
+    "codes": ["C172"],
+    "tag": "Confirmed",
+    "category": "World records",
+    "title": "The plane that flew for 64 days",
+    "text": "Beginning in December 1958, Robert Timm and John Cooke kept a Cessna 172 airborne for 64 days and nearly 23 hours. The endurance flight covered a distance comparable to circling Earth six times, without landing.",
+    "source": "Guinness World Records",
+    "url": "https://www.guinnessworldrecords.com/world-records/63093-longest-time-flying-an-aircraft"
+  },
+  {
+    "codes": ["B721", "B722"],
+    "tag": "Unsolved",
+    "category": "Aviation mysteries",
+    "title": "Who was D.B. Cooper?",
+    "text": "In 1971, a man using the name Dan Cooper hijacked a Northwest Orient flight aboard a Boeing 727. He disappeared, and the FBI spent decades investigating his identity. Its active investigation ended in 2016 without a definitive identification.",
+    "source": "FBI",
+    "url": "https://www.fbi.gov/contact-us/field-offices/seattle/news/press-releases/update-on-investigation-of-1971-hijacking-by-d-b.-cooper"
+  },
+  {
+    "codes": ["B732", "B733", "B734", "B735", "B736", "B737", "B738", "B739", "B37M", "B38M", "B39M", "B3XM"],
+    "tag": "Confirmed",
+    "category": "Secretive aviation",
+    "title": "The airline you cannot book",
+    "text": "A fleet of unbranded Boeing 737s, commonly called Janet, has been reported transporting government personnel to restricted facilities in Nevada, including Area 51. The service is not a regular public airline. That secrecy has made it a favorite subject among aviation enthusiasts.",
+    "source": "The Points Guy",
+    "url": "https://thepointsguy.com/news/janet-airline/"
+  },
+  {
+    "codes": ["B732", "B733", "B734", "B735", "B736", "B737", "B738", "B739", "B37M", "B38M", "B39M", "B3XM"],
+    "tag": "Confirmed",
+    "category": "Unusual aircraft",
+    "title": "A jet that can land on gravel",
+    "text": "Unlike most modern airliners, some Boeing 737-200s were equipped with special protection that allowed them to operate from remote gravel runways. This gave the classic jet an unusual capability for serving isolated communities.",
+    "source": "Boeing airport planning documentation",
+    "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737_RevA.pdf#page=30"
+  },
+  {
+    "codes": ["A388"],
+    "tag": "Confirmed",
+    "category": "Amazing aircraft",
+    "title": "A hotel in the sky",
+    "text": "The Airbus A380 is certified to carry as many as 853 passengers in a high-density arrangement. Its two passenger decks also made room for extraordinary luxury features, including onboard lounges, suites and showers on some airlines.",
+    "source": "Airbus",
+    "url": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380"
+  },
+  {
+    "codes": ["DH8D"],
+    "tag": "Confirmed",
+    "category": "Canadian aviation",
+    "title": "From regional airliner to firefighter",
+    "text": "The Canadian Dash 8-400 is not limited to carrying passengers. Versions of this turboprop can be adapted for firefighting, cargo transport and other specialized missions, putting a familiar regional aircraft to work in dramatically different roles.",
+    "source": "De Havilland Canada",
+    "url": "https://dehavilland.com/dash-8-400/"
+  },
+  {
+    "codes": ["BCS1", "BCS3"],
+    "tag": "Confirmed",
+    "category": "Canadian aviation",
+    "title": "The Airbus that began as a Bombardier",
+    "text": "Despite its Airbus name, the A220 began life as Bombardier's Canadian C Series. The design entered commercial service in 2016 and was renamed the Airbus A220 in 2018. Its roots remain in Quebec's aerospace industry.",
+    "source": "Airbus",
+    "url": "https://www.airbus.com/en/newsroom/news/2018-07-the-a220-a-fresh-livery-and-integrated-in-airbus-jetliner-family"
+  },
+  {
+    "codes": ["CRJ1", "CRJ2", "CRJ7", "CRJ9", "CRJX", "CL60"],
+    "tag": "Confirmed",
+    "category": "Canadian aviation",
+    "title": "From private jet to passenger airline",
+    "text": "The Canadair Regional Jet family traces its origins to the Canadian Challenger business jet. A design developed for corporate passengers became the basis of one of the most recognizable families of regional airliners.",
+    "source": "Canada Aviation and Space Museum",
+    "url": "https://ingenium.ca/aviation/en/collection-highlight/canadair-cl600-challenger/"
+  },
+  {
+    "codes": ["C130", "C30J"],
+    "tag": "Confirmed",
+    "category": "Extraordinary flights",
+    "title": "A Hercules on an aircraft carrier",
+    "text": "In 1963, a KC-130F Hercules repeatedly landed and took off from the USS Forrestal during naval trials. This enormous land-based transport demonstrated an astonishing capability, although routine carrier operations were judged impractical.",
+    "source": "National Naval Aviation Museum",
+    "url": "https://www.history.navy.mil/content/history/museums/nnam/explore/collections/aircraft/c/c-130-hercules.html"
+  },
+  {
+    "codes": ["B788", "B789", "B78X"],
+    "tag": "Confirmed",
+    "category": "Surprising features",
+    "title": "Windows without traditional shades",
+    "text": "The Boeing 787 introduced electronically dimmable passenger windows. Instead of pulling down a conventional shade, passengers can change the amount of light passing through the glass while retaining an outside view.",
+    "source": "Boeing",
+    "url": "https://www.boeing.com/Commercial/787/by-design"
+  },
+  {
+    "codes": ["A359", "A35K"],
+    "tag": "Confirmed",
+    "category": "Extraordinary flights",
+    "title": "A nearly 19-hour airline journey",
+    "text": "Singapore Airlines introduced nonstop Singapore-to-New York flights using the A350-900 Ultra Long Range in 2018. Airbus estimated an average flight time of 18 hours and 45 minutes. Imagine spending most of an entire day on one passenger aircraft.",
+    "source": "Airbus",
+    "url": "https://www.airbus.com/sites/g/files/jlcbta136/files/375fbdfda1c0fc823c3f3ea28ec14e1a_E-Airbus-delivers-first-Ultra-Long-Range-A350XWB.pdf"
+  },
+  {
+    "codes": ["B752", "B753"],
+    "tag": "Confirmed",
+    "category": "Unusual aircraft",
+    "title": "A passenger jet with a fighter's nose",
+    "text": "The first Boeing 757 ever built was later transformed into a flying laboratory for the F-22 program. Its highly modified nose made this ordinary-looking airliner an unusual platform for testing aviation electronics.",
+    "source": "Boeing",
+    "url": "https://www.boeing.com/content/dam/boeing/boeingdotcom/features/innovation-quarterly/2022/Innovation_Quarterly_2022_Q3_080222a.pdf#page=28"
+  }
+]

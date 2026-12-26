@@ -1056,3 +1056,264 @@ body:has(#details:not([hidden])) .leaflet-right {
   opacity: 0.6;
   cursor: default;
 }
+
+/* =========================================
+   Aircraft Facts and Aviation Stories
+   ========================================= */
+
+
+/* Facts button in the aircraft header. */
+#details #story-open {
+
+  flex: 0 0 auto;
+
+  width: auto;
+  min-width: 60px;
+  min-height: 44px;
+
+  padding: 8px 12px;
+
+  background: #ffc34d;
+  color: #111719;
+
+  border: none;
+  border-radius: 6px;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+
+/* Hide the button when no stories are available. */
+#story-open[hidden] {
+
+  display: none !important;
+}
+
+
+/* Hide the facts view by default. */
+#details-story {
+
+  display: none;
+}
+
+
+/* Switch between aircraft details and facts. */
+#details.story-open {
+
+  overflow: hidden;
+}
+
+#details.story-open > header {
+
+  flex-shrink: 0;
+}
+
+#details.story-open #details-body {
+
+  display: none !important;
+}
+
+#details.story-open #story-open {
+
+  display: none;
+}
+
+#details.story-open #details-story {
+
+  display: block;
+
+  flex: 1 1 0;
+
+  min-height: 0;
+
+  overflow-y: auto;
+
+  padding: 16px;
+
+  overscroll-behavior: contain;
+}
+
+
+/* Back to aircraft button. */
+#details #story-back {
+
+  width: 100%;
+  min-height: 44px;
+
+  padding: 10px;
+
+  background: #20292e;
+  color: #ffc34d;
+
+  border: 1px solid #354149;
+  border-radius: 6px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+
+/* Aircraft model heading. */
+#story-type {
+
+  margin: 18px 0 14px;
+
+  color: #ffc34d;
+
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+
+/* Story card layout. */
+#story-list {
+
+  display: grid;
+
+  gap: 12px;
+
+  padding-bottom: 12px;
+}
+
+
+#story-list article {
+
+  padding: 14px;
+
+  background: #1b2429;
+
+  border: 1px solid #303b42;
+  border-radius: 8px;
+}
+
+
+/* Story classification. */
+#story-list small {
+
+  display: inline-block;
+
+  padding: 4px 8px;
+
+  border-radius: 4px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.5px;
+
+  text-transform: uppercase;
+}
+
+
+/* Confirmed historical facts. */
+#story-list small[data-tag="confirmed"] {
+
+  background: #183c30;
+
+  color: #89dfb4;
+}
+
+
+/* Unresolved mysteries. */
+#story-list small[data-tag="unsolved"] {
+
+  background: #40351d;
+
+  color: #ffc34d;
+}
+
+
+/* Unconfirmed theories. */
+#story-list small[data-tag="theory"] {
+
+  background: #352b49;
+
+  color: #c5a7ff;
+}
+
+
+/* Story title. */
+#story-list h4 {
+
+  margin: 12px 0 8px;
+
+  color: #f5f7fa;
+
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+
+/* Story content. */
+#story-list p {
+
+  margin: 0;
+
+  color: #d2d9df;
+
+  font-size: 17px;
+  line-height: 1.5;
+
+  overflow-wrap: break-word;
+}
+
+
+/* Source attribution. */
+#story-list cite {
+
+  display: block;
+
+  margin-top: 12px;
+
+  color: #9cabb5;
+
+  font-size: 12px;
+  font-style: normal;
+}
+
+
+/* Keyboard accessibility. */
+#story-open:focus-visible,
+#story-back:focus-visible {
+
+  outline: 2px solid #ffffff;
+
+  outline-offset: 2px;
+}
+
+
+/* Compact landscape touchscreen layout. */
+@media (max-height: 650px) {
+
+  #details.story-open #details-story {
+
+    padding: 12px;
+  }
+
+  #story-type {
+
+    margin: 12px 0;
+
+    font-size: 20px;
+  }
+
+  #story-list article {
+
+    padding: 12px;
+  }
+
+  #story-list h4 {
+
+    font-size: 18px;
+  }
+
+  #story-list p {
+
+    font-size: 16px;
+  }
+}
