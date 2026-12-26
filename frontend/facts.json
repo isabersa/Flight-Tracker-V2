@@ -747,5 +747,578 @@
     "text": "Boeing developed its KC-46 tanker from the 767 family. Instead of simply transporting passengers or freight, this derivative can refuel other aircraft in flight and carry cargo, passengers or patients.",
     "source": "Boeing",
     "url": "https://www.boeing.com/company/about-bca/washington/boeing-awarded-contract-for-12-more-kc-46"
+  },
+  {
+    "codes": [
+      "A318",
+      "A319",
+      "A320",
+      "A321",
+      "A19N",
+      "A20N",
+      "A21N"
+    ],
+    "tag": "Confirmed",
+    "category": "Mystery and evidence",
+    "title": "A strange sighting near Paris",
+    "text": "A French aerospace research archive records that the crew of Air France Flight 3532, an Airbus A320, reported an unusual aerial object in 1994 near Paris. The archived case includes both visual and radar observations. It documents a report, not proof of extraterrestrial technology.",
+    "source": "CNES / GEIPAN aviation study, 1998",
+    "url": "https://www.geipan.fr/sites/default/files/Memoire_gonin_1998.pdf#page=150"
+  },
+  {
+    "codes": [
+      "TRIS"
+    ],
+    "tag": "Unsolved",
+    "category": "Aviation mysteries",
+    "title": "The mystery lights near Alderney",
+    "text": "In 2007, a Trislander pilot approaching the Channel Islands reported a huge bright object in clear daylight. Britain's National Archives described the report as unexplained. The documented sighting is intriguing, but does not establish what the object was.",
+    "source": "UK National Archives",
+    "url": "https://cdn.nationalarchives.gov.uk/documents/podcast-transcript.pdf#page=4"
+  },
+  {
+    "codes": [
+      "TBM"
+    ],
+    "tag": "Unsolved",
+    "category": "Aviation mysteries",
+    "title": "Five planes lost without a trace",
+    "text": "In December 1945, five US Navy Avenger aircraft known as Flight 19 disappeared during a training flight. The mystery became closely associated with Bermuda Triangle folklore. The published naval history account reports that no wreckage has been definitively identified.",
+    "source": "US Naval History and Heritage Command",
+    "url": "https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-057/h-057-4.html"
+  },
+  {
+    "codes": [
+      "DC3"
+    ],
+    "tag": "Unsolved",
+    "category": "Aviation mysteries",
+    "title": "A vanished DC-3 in the Caribbean",
+    "text": "In 1948, a Douglas DC-3 leased to Airborne Transport disappeared while travelling from Puerto Rico to Miami. A US Civil Aeronautics Board investigation documented the loss without establishing the exact cause. The event later became associated with Bermuda Triangle stories.",
+    "source": "US Civil Aeronautics Board",
+    "url": "https://rosap.ntl.bts.gov/view/dot/33355/dot_33355_DS1.pdf"
+  },
+  {
+    "codes": [
+      "CONI"
+    ],
+    "tag": "Unsolved",
+    "category": "Aviation mysteries",
+    "title": "The missing Flying Tiger flight",
+    "text": "In 1962, Flying Tiger Line Flight 739, a Lockheed Super Constellation, disappeared over the Pacific while transporting military personnel. An extensive search did not recover the aircraft. The official accident report could not determine why it was lost.",
+    "source": "US Civil Aeronautics Board",
+    "url": "https://rosap.ntl.bts.gov/view/dot/33670/dot_33670_DS1.pdf"
+  },
+  {
+    "codes": [
+      "C182"
+    ],
+    "tag": "Unsolved",
+    "category": "Aviation mysteries",
+    "title": "The mystery of Frederick Valentich",
+    "text": "In 1978, Australian pilot Frederick Valentich disappeared over Bass Strait in a Cessna 182. His final radio conversation included reports of an unidentified object. An official investigation did not establish the cause of his disappearance. The reports provide no confirmation of alien involvement.",
+    "source": "Australian Department of Transport investigation records",
+    "url": "https://recordsearch.naa.gov.au/SearchNRetrieve/Interface/ViewImage.aspx?B=10491375"
+  },
+  {
+    "codes": [
+      "B732",
+      "B733",
+      "B734",
+      "B735",
+      "B736",
+      "B737",
+      "B738",
+      "B739",
+      "B37M",
+      "B38M",
+      "B39M",
+      "B3XM"
+    ],
+    "tag": "Confirmed",
+    "category": "Extraordinary flights",
+    "title": "A 737 lands on a grassy levee",
+    "text": "In 1988, TACA Flight 110, a Boeing 737-300, lost power in both engines during severe weather near New Orleans. The crew landed on a grassy levee rather than a runway. No injuries were reported.",
+    "source": "FAA",
+    "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/N75356"
+  },
+  {
+    "codes": [
+      "BA11"
+    ],
+    "tag": "Confirmed",
+    "category": "Extraordinary flights",
+    "title": "The crew that saved their captain",
+    "text": "In 1990, the cockpit windscreen of a British Airways BAC One-Eleven failed in flight. Cabin crew held onto the captain, who was partly outside the aircraft, while the co-pilot landed safely. The captain survived.",
+    "source": "UK Air Accidents Investigation Branch",
+    "url": "https://assets.publishing.service.gov.uk/media/5422fca4ed915d13710008dd/Summary__AAR_1-1992_BAC_One-Eleven__G-BJRT_05-92.pdf"
+  },
+  {
+    "codes": [
+      "B741",
+      "B742",
+      "B743",
+      "B744",
+      "B748",
+      "B74S"
+    ],
+    "tag": "Confirmed",
+    "category": "World records",
+    "title": "Across the Atlantic in under five hours",
+    "text": "A British Airways Boeing 747-400 flew from New York to London in four hours and 56 minutes in 2020. An unusually strong tailwind helped the jet set a subsonic transatlantic speed record without itself flying faster than sound.",
+    "source": "Guinness World Records",
+    "url": "https://www.guinnessworldrecords.com/world-records/601621-fastest-subsonic-transatlantic-commercial-flight"
+  },
+  {
+    "codes": [
+      "BCS3"
+    ],
+    "tag": "Confirmed",
+    "category": "Canadian aviation",
+    "title": "An airliner wearing its 1937 colours",
+    "text": "Air Canada painted one of its Airbus A220-300s in the colours of Trans-Canada Air Lines, its predecessor founded in 1937. Spotting this retro-liveried jet around Canada offers a glimpse of the airline's history on a modern Canadian-designed aircraft.",
+    "source": "Air Canada",
+    "url": "https://www.aircanada.com/media/air-canada-celebrates-five-years-of-airbus-a220-operations-exercises-options-for-5-more-aircraft/"
+  },
+  {
+    "codes": [
+      "A388"
+    ],
+    "tag": "Confirmed",
+    "category": "Aviation history",
+    "title": "The first A380 tickets were auctioned",
+    "text": "In 2007, Singapore Airlines auctioned seats on the world's first commercial A380 flight instead of simply selling them at standard prices. The auction raised funds for four charities, making the superjumbo's passenger debut an unusual fundraising event.",
+    "source": "Singapore Airlines annual report 2007–08",
+    "url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/about-us/information-for-investors/agm-egm/annualreport0708.pdf#page=14"
+  },
+  {
+    "codes": [
+      "B772",
+      "B773",
+      "B77L",
+      "B77W",
+      "B778",
+      "B779"
+    ],
+    "tag": "Confirmed",
+    "category": "Aviation history",
+    "title": "The airliner built in a computer",
+    "text": "The original Boeing 777 was the first jetliner designed entirely using three-dimensional computer graphics. Engineers electronically fitted components together before manufacturing them, reducing the need to construct a full-scale physical design mock-up.",
+    "source": "Boeing historical aircraft guide",
+    "url": "https://www.boeing.com/content/dam/boeing/v2/company/history/pdf/Boeing_Products.pdf#page=12"
+  },
+  {
+    "codes": [
+      "B741",
+      "B742",
+      "B743",
+      "B744",
+      "B748",
+      "B74S"
+    ],
+    "tag": "Confirmed",
+    "category": "Unusual flights",
+    "title": "The last Queen drew a crown",
+    "text": "When the last Boeing 747 ever manufactured left the factory for Atlas Air in 2023, its delivery flight drew a crown and the number 747 in the sky over Washington State. Flight-tracking maps captured the farewell to the Queen of the Skies.",
+    "source": "Flightradar24",
+    "url": "https://www.flightradar24.com/blog/flight-tracking-news/special-event/atlas-air-celebrates-the-final-747-delivery-with-a-tribute-to-the-queen/"
+  },
+  {
+    "codes": [
+      "FA20"
+    ],
+    "tag": "Confirmed",
+    "category": "Aviation history",
+    "title": "Fourteen jets started a cargo empire",
+    "text": "On its first operating night in April 1973, FedEx launched 14 Dassault Falcon aircraft carrying a total of just 186 packages. The small business jets helped establish what became a global overnight-delivery network.",
+    "source": "FedEx",
+    "url": "https://newsroom.fedex.com/newsroom/europe-english/fedex-express-celebrates-35-years-of-service"
+  },
+  {
+    "codes": [
+      "MD11"
+    ],
+    "tag": "Confirmed",
+    "category": "Canadian aviation",
+    "title": "The final scheduled MD-11 passenger flight",
+    "text": "In October 2014, KLM welcomed its last scheduled MD-11 passenger flight at Amsterdam. The aircraft had departed Montreal, making Canada part of the farewell to an era of three-engine passenger widebodies. MD-11s continued to transport freight.",
+    "source": "KLM",
+    "url": "https://news.klm.com/klm-operates-last-md-11-passenger-flight/"
+  },
+  {
+    "codes": [
+      "CRJ9"
+    ],
+    "tag": "Confirmed",
+    "category": "Canadian aviation",
+    "title": "The CRJ900 that overturned at Pearson",
+    "text": "In February 2025, an Endeavor Air CRJ900 operating for Delta Connection overturned during a landing accident at Toronto Pearson. All aboard survived. The Transportation Safety Board's published preliminary information documents the event; determining its causes requires the investigation.",
+    "source": "Transportation Safety Board of Canada",
+    "url": "https://tsb.gc.ca/eng/enquetes-investigations/aviation/2025/a25o0021/a25o0021.html"
+  },
+  {
+    "codes": [
+      "DH8D"
+    ],
+    "tag": "Confirmed",
+    "category": "Canadian aviation",
+    "title": "Porter's very first flight",
+    "text": "On October 23, 2006, a new Toronto airline called Porter began flying from Billy Bishop Airport to Ottawa. Its Dash 8-400 fleet became closely associated with the island airport, making these familiar turboprops a distinctive part of Toronto aviation.",
+    "source": "Porter Airlines",
+    "url": "https://www.flyporter.com/en_ca/frequently-asked-questions"
+  },
+  {
+    "codes": [
+      "E170",
+      "E75L",
+      "E75S",
+      "E190",
+      "E195",
+      "E290",
+      "E295"
+    ],
+    "tag": "Confirmed",
+    "category": "Extraordinary flights",
+    "title": "An airliner ended an island's isolation",
+    "text": "In 2017, Airlink's Embraer E190 brought the first scheduled commercial flight from South Africa to the remote South Atlantic island of St Helena. The new air service changed how residents and visitors reached an island historically dependent on sea travel.",
+    "source": "St Helena Government",
+    "url": "https://www.sainthelena.gov.sh/commercial-air-service-takes-off-at-st-helena-airport/"
+  },
+  {
+    "codes": [
+      "A359",
+      "A35K"
+    ],
+    "tag": "Confirmed",
+    "category": "Unusual flights",
+    "title": "Two airliners flew like migrating birds",
+    "text": "In 2021, Airbus demonstrated two A350s flying in a coordinated formation between Toulouse and Montreal. Inspired by birds migrating in formation, the experiment explored whether a following airliner could use the air movement created by another aircraft to reduce fuel consumption.",
+    "source": "Airbus",
+    "url": "https://www.airbus.com/sites/g/files/jlcbta136/files/2021-11/EN-Fello%20Fly%20transatlantic%20flight.pdf"
+  },
+  {
+    "codes": [
+      "A359",
+      "A35K"
+    ],
+    "tag": "Confirmed",
+    "category": "Extraordinary flights",
+    "title": "The Haneda evacuation",
+    "text": "In January 2024, a Japan Airlines A350-900 was involved in a collision at Tokyo Haneda. All 379 people on the airliner evacuated its burning cabin. The accident tragically claimed lives aboard the other aircraft; the successful evacuation demonstrated the importance of cabin safety.",
+    "source": "Airbus",
+    "url": "https://www.airbus.com/en/newsroom/press-releases/2024-01-airbus-statement-on-flight-jal516"
+  },
+  {
+    "codes": [
+      "A332",
+      "A333",
+      "A338",
+      "A339"
+    ],
+    "tag": "Confirmed",
+    "category": "Extraordinary flights",
+    "title": "When the computer made an airliner dive",
+    "text": "In 2008, Qantas Flight 72, an Airbus A330-300, experienced sudden uncommanded changes in pitch. Investigators traced them to erroneous sensor data interacting with flight-control software. The crew landed the aircraft, and the investigation led to recommendations to improve system resilience.",
+    "source": "Australian Transport Safety Bureau",
+    "url": "https://www.atsb.gov.au/investigations/ao-2008-070"
+  },
+  {
+    "codes": [
+      "B772",
+      "B773",
+      "B77L",
+      "B77W",
+      "B778",
+      "B779"
+    ],
+    "tag": "Confirmed",
+    "category": "Extraordinary flights",
+    "title": "Ice in a fuel system near Heathrow",
+    "text": "In 2008, British Airways Flight 38, a Boeing 777-200ER, landed short of a Heathrow runway after losing thrust. Investigators identified fuel-system icing as the cause. The accident prompted changes to aircraft fuel-system components and safety procedures.",
+    "source": "FAA",
+    "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/G-YMMM"
+  },
+  {
+    "codes": [
+      "B788",
+      "B789",
+      "B78X"
+    ],
+    "tag": "Confirmed",
+    "category": "Unusual aircraft",
+    "title": "R2-D2 took to the skies",
+    "text": "In 2015, Japan's ANA unveiled a Boeing 787-9 painted to resemble R2-D2 from Star Wars. The unusual aircraft was part of a collaboration with Disney, bringing the famous fictional spacecraft companion into real-world commercial aviation.",
+    "source": "ANA",
+    "url": "https://www.ana.co.jp/eng/aboutana/press/2015/150914.html"
+  },
+  {
+    "codes": [
+      "B738"
+    ],
+    "tag": "Confirmed",
+    "category": "Canadian aviation",
+    "title": "WestJet's Magic Plane",
+    "text": "In 2013, WestJet unveiled a specially painted Boeing 737-800 featuring Disney imagery. Its inaugural journey took it from Calgary to Florida. The Magic Plane was a distinctive example of how airlines transform ordinary aircraft into flying works of art.",
+    "source": "WestJet",
+    "url": "https://www.westjet.com/en-co/aircraft/disney-magic-plane"
+  },
+  {
+    "codes": [
+      "B732",
+      "B733",
+      "B734",
+      "B735",
+      "B736",
+      "B737",
+      "B738",
+      "B739",
+      "B37M",
+      "B38M",
+      "B39M",
+      "B3XM"
+    ],
+    "tag": "Confirmed",
+    "category": "Unusual aircraft",
+    "title": "The Salmon-Thirty-Salmon",
+    "text": "Alaska Airlines revealed a Boeing 737-400 painted as an enormous king salmon in 2005. A team of 30 painters spent 24 days applying the intricate scales, fins and other details, turning a passenger jet into a flying fish.",
+    "source": "Alaska Airlines",
+    "url": "https://news.alaskaair.com/newsroom/alaska-airlines-lands-worlds-largest-king-salmon/"
+  },
+  {
+    "codes": [
+      "B772",
+      "B773",
+      "B77L",
+      "B77W"
+    ],
+    "tag": "Confirmed",
+    "category": "Canadian aviation",
+    "title": "A flying tribute to Team Canada",
+    "text": "In 2024, Air Canada unveiled a specially decorated Boeing 777 in Toronto to celebrate Canadian Olympians and Paralympians. It was intended to transport athletes, coaches and support teams to and from the Games.",
+    "source": "Air Canada",
+    "url": "https://www.aircanada.com/media/air-canada-proudly-renews-its-partnership-with-the-canadian-olympic-committee-and-canadian-paralympic-committee-until-2030/"
+  },
+  {
+    "codes": [
+      "E295"
+    ],
+    "tag": "Confirmed",
+    "category": "Unusual aircraft",
+    "title": "The Tech Eagle",
+    "text": "Embraer introduced an E195-E2 demonstrator wearing a high-tech eagle-inspired livery at the Dubai Airshow in 2023. The distinctive illustration turned the otherwise familiar regional airliner into a memorable flying showcase.",
+    "source": "Aviation Week",
+    "url": "https://aviationweek.com/aerospace/embraer-display-defence-aircraft-dubai-airshow"
+  },
+  {
+    "codes": [
+      "DC10"
+    ],
+    "tag": "Confirmed",
+    "category": "Extraordinary aviation",
+    "title": "An entire eye hospital inside a jet",
+    "text": "The charity Orbis uses a converted MD-10, derived from the Douglas DC-10, as a flying eye hospital. It carries an operating theatre, classroom and recovery facilities, enabling specialist medical teams to train clinicians around the world.",
+    "source": "Orbis International",
+    "url": "https://www.orbis.org/en/news/2024/flying-eye-hospital-touch-down-bangladesh"
+  },
+  {
+    "codes": [
+      "SR20",
+      "SR22"
+    ],
+    "tag": "Confirmed",
+    "category": "Unusual aircraft",
+    "title": "A parachute for the whole airplane",
+    "text": "Cirrus SR-series aircraft have an emergency parachute system designed to lower the entire airplane, not just its occupants. The system is built into the airframe and provides another option for pilots in certain severe emergencies.",
+    "source": "Cirrus Aircraft",
+    "url": "https://cirrusaircraft.com/aircraft/sr-series/"
+  },
+  {
+    "codes": [
+      "PC24"
+    ],
+    "tag": "Confirmed",
+    "category": "Unusual aircraft",
+    "title": "A business jet that can use gravel",
+    "text": "The Pilatus PC-24 was designed to operate from paved and suitably prepared unpaved surfaces. This allows a relatively fast twin-engine business jet to serve remote airfields where a conventional corporate jet might be unable to operate.",
+    "source": "Pilatus Aircraft",
+    "url": "https://www.pilatus-aircraft.com/assets/files/Brochures/PC-24/Pilatus-Aircraft-Ltd-PC-24-Factsheet.pdf#page=2"
+  },
+  {
+    "codes": [
+      "BE30"
+    ],
+    "tag": "Confirmed",
+    "category": "Space and aviation",
+    "title": "A tiny plane that maps entire coastlines",
+    "text": "NOAA operates King Air 350 and 360 variants as flying survey laboratories. Specialized instruments collect data about coastlines, soil moisture and snow cover, helping scientists build maps and monitor natural hazards from the air.",
+    "source": "NOAA",
+    "url": "https://omaostg.omao.noaa.gov/aircraft-operations/aircraft/beechcraft-king-air-350360cer"
+  },
+  {
+    "codes": [
+      "P3"
+    ],
+    "tag": "Confirmed",
+    "category": "Extraordinary flights",
+    "title": "Kermit and Miss Piggy hunt hurricanes",
+    "text": "NOAA's two specially equipped WP-3D Orion aircraft were nicknamed Kermit and Miss Piggy. Unlike ordinary passenger aircraft, these flying weather laboratories deliberately enter hurricanes to gather data that improves forecasts and helps communities prepare.",
+    "source": "NOAA",
+    "url": "https://omao.noaa.gov/aircraft-operations/noaa-hurricane-hunters"
+  },
+  {
+    "codes": [
+      "C130",
+      "C30J"
+    ],
+    "tag": "Confirmed",
+    "category": "Extraordinary flights",
+    "title": "A Hercules goes storm hunting",
+    "text": "The WC-130J is a modified Hercules used for weather reconnaissance. Specialized instruments collect information inside tropical storms and hurricanes, helping meteorologists estimate their movement and intensity instead of relying solely on observations from satellites.",
+    "source": "US Air Force",
+    "url": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104561/wc-130-hercules/"
+  },
+  {
+    "codes": [
+      "C130"
+    ],
+    "tag": "Confirmed",
+    "category": "Unusual aircraft",
+    "title": "An enormous airplane on skis",
+    "text": "The LC-130 Hercules has retractable skis that allow it to land on snow and ice as well as ordinary runways. These unusual transports provide logistical support to scientists working in remote parts of Antarctica.",
+    "source": "US National Science Foundation",
+    "url": "https://nsf-gov-resources.nsf.gov/files/OPP-USAP-InTheSky-May2024.pdf"
+  },
+  {
+    "codes": [
+      "A310"
+    ],
+    "tag": "Confirmed",
+    "category": "Canadian aviation",
+    "title": "Canada's flying government transport",
+    "text": "The Royal Canadian Air Force's CC-150 Polaris is derived from the Airbus A310. The versatile aircraft has carried Canadian prime ministers, governors general and members of the Royal Family, while also serving as a cargo, medical and military transport.",
+    "source": "Royal Canadian Air Force",
+    "url": "https://www.canada.ca/en/air-force/services/aircraft/cc-150.html"
+  },
+  {
+    "codes": [
+      "DC85",
+      "DC86",
+      "DC87"
+    ],
+    "tag": "Confirmed",
+    "category": "World records",
+    "title": "A passenger jet broke the sound barrier",
+    "text": "Long before Concorde entered airline service, a Douglas DC-8 became the first commercial transport aircraft to exceed the speed of sound during a controlled test dive. The remarkable achievement did not turn it into a supersonic passenger service.",
+    "source": "Boeing historical aircraft guide",
+    "url": "https://www.boeing.com/content/dam/boeing/v2/company/history/pdf/Boeing_Products.pdf#page=25"
+  },
+  {
+    "codes": [
+      "SR71"
+    ],
+    "tag": "Confirmed",
+    "category": "World records",
+    "title": "Across America in 64 minutes",
+    "text": "On its final flight to the Smithsonian in 1990, a Lockheed SR-71 Blackbird flew from Los Angeles to the Washington, DC, area in one hour, four minutes and 20 seconds. It carried a small flag that is now preserved with its record-flight certificate.",
+    "source": "Smithsonian National Air and Space Museum",
+    "url": "https://sirismm.si.edu/EADpdfs/NASM.1990.0076.pdf#page=4"
+  },
+  {
+    "codes": [
+      "BCS1",
+      "BCS3"
+    ],
+    "tag": "Confirmed",
+    "category": "Aviation milestones",
+    "title": "A Canadian jet at a challenging city airport",
+    "text": "In 2017, SWISS introduced the Canadian-designed Bombardier CS100, now the A220-100, to scheduled service at London City Airport. The airport's short runway and steep approach impose unusual aircraft requirements, making this a distinctive achievement for the C Series.",
+    "source": "SWISS",
+    "url": "https://www.swiss.com/corporate/de/media/press-releases-archive/media-release-20170808"
+  },
+  {
+    "codes": [
+      "A359",
+      "A35K"
+    ],
+    "tag": "Confirmed",
+    "category": "Aviation milestones",
+    "title": "Airbus's ten-thousandth aircraft",
+    "text": "In 2016, Airbus delivered its 10,000th aircraft, an A350-900, to Singapore Airlines. It was a milestone for a company that had delivered its very first A300 only 42 years earlier.",
+    "source": "Airbus",
+    "url": "https://www.airbus.com/en/newsroom/news/2016-10-a-journey-of-10000-aircraft-and-counting-airbus-pioneering-spirit-and"
+  },
+  {
+    "codes": [
+      "A388"
+    ],
+    "tag": "Confirmed",
+    "category": "Unusual aircraft",
+    "title": "Wings that bend by four metres",
+    "text": "The wings of an Airbus A380 can flex upwards by more than four metres during takeoff. That dramatic movement is intentional: large aircraft wings must bend elastically under aerodynamic loads rather than remain completely rigid.",
+    "source": "Airbus A380 facts and figures",
+    "url": "https://www.airbus.com/sites/g/files/jlcbta136/files/2021-10/EN-Airbus-A380-Facts-and-Figures_0.pdf#page=4"
+  },
+  {
+    "codes": [
+      "B778",
+      "B779"
+    ],
+    "tag": "Confirmed",
+    "category": "Amazing aircraft",
+    "title": "An engine as wide as a 737",
+    "text": "The GE9X engine designed for Boeing's 777X has a fan roughly 11 feet in diameter, approximately as wide as the body of a Boeing 737. Its enormous size makes it one of the most striking features of the new widebody.",
+    "source": "GE Aerospace",
+    "url": "https://www.ge.com/news/reports/how-do-you-test-world%E2%80%99s-largest-jet-engine-ge%E2%80%99s-chief-test-pilot-has-answers"
+  },
+  {
+    "codes": [
+      "GL7T"
+    ],
+    "tag": "Confirmed",
+    "category": "World records",
+    "title": "A Canadian business jet's record collection",
+    "text": "Bombardier's 2025 annual meeting materials reported that the Global 7500 set more than 75 city-pair speed records during 2024. Some records were awaiting World Air Sports Federation review when the report was published.",
+    "source": "Bombardier 2025 annual meeting materials",
+    "url": "https://bombardier.com/en/media/2005561/download?attachment=#page=3"
+  },
+  {
+    "codes": [
+      "B741",
+      "B742",
+      "B743",
+      "B744",
+      "B748",
+      "B74S"
+    ],
+    "tag": "Confirmed",
+    "category": "Extraordinary flights",
+    "title": "A passenger jet circled both poles",
+    "text": "In 1977, Pan Am celebrated its 50th anniversary with a round-the-world journey aboard a Boeing 747SP named Clipper New Horizons. The special itinerary crossed both polar regions, taking passengers on an unusual journey around the globe.",
+    "source": "Pan Am Historical Foundation",
+    "url": "https://www.panam.org/images/HistoryResourcesMuseumLinks/Pan-Am-Clipper-Manufacturer.pdf#page=22"
+  },
+  {
+    "codes": [
+      "F18S",
+      "F18H"
+    ],
+    "tag": "Confirmed",
+    "category": "Mystery and evidence",
+    "title": "The Navy's released UFO recordings",
+    "text": "In 2020, the US Department of Defense released three historical Navy videos of unidentified aerial phenomena recorded by military aircraft. A 2024 official review found no evidence that government investigations had confirmed extraterrestrial technology. Unidentified does not mean alien.",
+    "source": "US Department of Defense / AARO",
+    "url": "https://www.aaro.mil/Portals/136/PDFs/AARO_Historical_Record_Report_Vol_1_2024.pdf"
+  },
+  {
+    "codes": [
+      "A30B",
+      "A306"
+    ],
+    "tag": "Confirmed",
+    "category": "Aviation history",
+    "title": "The original twin-engine widebody",
+    "text": "The Airbus A300 was the world's first twin-engine widebody airliner. Delivered to Air France in 1974, it helped establish the idea of a large passenger aircraft using only two engines when three- and four-engine jets dominated widebody travel.",
+    "source": "Airbus",
+    "url": "https://www.airbus.com/sites/default/files/2021-07/Commercial-Update-Richard-Walker-Redburn.pdf#page=3"
   }
 ]
