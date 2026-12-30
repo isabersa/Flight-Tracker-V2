@@ -544,6 +544,27 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+# Revalidate frontend files after software updates.
+@app.middleware("http")
+async def frontend_cache_control(request, call_next):
+
+    response = await call_next(request)
+
+    path = request.url.path
+
+    if (
+        path == "/"
+        or (
+            path.startswith("/static/")
+            and Path(path).suffix.lower() in {
+                ".html", ".css", ".js", ".json"
+            }
+        )
+    ):
+
+        response.headers["Cache-Control"] = "no-cache"
+
+    return response
 
 # Serve frontend files.
 app.mount(
