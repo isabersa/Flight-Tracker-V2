@@ -84,6 +84,10 @@ function createMap(config) {
     keyboard: false
   });
 
+  // Retain Leaflet attribution without the flag.
+  map.attributionControl.setPrefix(
+    '<a href="https://leafletjs.com">Leaflet</a>'
+  );
 
   // CARTO Dark Matter without geographical labels.
   const cartoKey =
