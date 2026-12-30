@@ -1,0 +1,46 @@
+polkit.addRule(function(action, subject) {
+
+    // Restrict authorization to our backend service.
+    if (
+
+        subject.user !== "ilia"
+
+        || subject.system_unit !== "flight-tracker@ilia.service"
+
+        || subject.no_new_privileges !== true
+
+    ) {
+
+        return;
+    }
+
+
+    // Never bypass shutdown inhibitors.
+    if (
+
+        action.id === "org.freedesktop.login1.power-off-ignore-inhibit"
+
+        || action.id === "org.freedesktop.login1.reboot-ignore-inhibit"
+
+    ) {
+
+        return polkit.Result.NO;
+    }
+
+
+    // Authorize normal shutdown and restart only.
+    if (
+
+        action.id === "org.freedesktop.login1.power-off"
+
+        || action.id === "org.freedesktop.login1.reboot"
+
+        || action.id === "org.freedesktop.login1.power-off-multiple-sessions"
+
+        || action.id === "org.freedesktop.login1.reboot-multiple-sessions"
+
+    ) {
+
+        return polkit.Result.YES;
+    }
+});

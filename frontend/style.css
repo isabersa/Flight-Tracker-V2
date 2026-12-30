@@ -1495,3 +1495,25 @@ body:has(#details:not([hidden])) .leaflet-right {
 
   display: none !important;
 }
+
+/* Simplified touchscreen status panel. */
+
+aside:has(#device-power-open) p:has(#total),
+aside:has(#device-power-open) p:has(#updated) {
+
+  display: none;
+}
+
+
+/* Hide the status message during normal tracking. */
+#message[data-state="live"] {
+
+  display: none;
+}
+
+
+/* Keep the power button compact. */
+#device-power-open {
+
+  margin-top: 0;
+}
