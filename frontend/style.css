@@ -1318,31 +1318,42 @@ body:has(#details:not([hidden])) .leaflet-right {
   }
 }
 
-/* Compact aircraft identification for the 7-inch LCD. */
+/* Compact aircraft layout for the 7-inch LCD. */
 @media (max-height: 650px) {
 
   .aircraft-identification {
 
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 2px 8px;
+    display: block;
     padding-block: 6px;
 
   }
 
   #details-model {
 
+    display: inline;
     margin: 0;
-    min-width: 0;
-    max-width: 100%;
 
   }
 
   #details-maker {
 
-    margin: 0;
-    white-space: nowrap;
+    display: inline;
+    margin: 0 0 0 6px !important;
+    white-space: normal;
+
+  }
+
+  .flight-route {
+
+    padding-block: 6px;
+    margin-top: 2px;
+    margin-bottom: 2px;
+
+  }
+
+  .flight-telemetry {
+
+    gap: 4px;
 
   }
 
