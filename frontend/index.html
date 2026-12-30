@@ -63,7 +63,15 @@
     >
       Resume tracking
     </button>
-
+          <button
+        id="device-power-open"
+        type="button"
+        aria-label="Open device power controls"
+        aria-haspopup="dialog"
+        hidden
+      >
+        ⏻ Power
+      </button>
   </aside>
 
 
@@ -311,7 +319,78 @@
 
   <script src="/static/app.js"></script>
 
+  <!-- Device power controls -->
+  <dialog
+    id="device-power-dialog"
+    aria-labelledby="device-power-title"
+  >
+
+    <h2 id="device-power-title">
+      Device controls
+    </h2>
+
+
+    <!-- Power action selection -->
+    <div id="device-power-menu">
+
+      <button
+        id="device-power-restart"
+        type="button"
+      >
+        Restart device
+      </button>
+
+
+      <button
+        id="device-power-shutdown"
+        type="button"
+      >
+        Shut down
+      </button>
+
+    </div>
+
+
+    <!-- Require confirmation before execution -->
+    <div id="device-power-confirm" hidden>
+
+      <p id="device-power-confirm-text"></p>
+
+
+      <button
+        id="device-power-execute"
+        type="button"
+      >
+        Confirm
+      </button>
+
+
+      <button
+        id="device-power-back"
+        type="button"
+      >
+        Go back
+      </button>
+
+    </div>
+
+
+    <p
+      id="device-power-message"
+      role="status"
+      aria-live="polite"
+    ></p>
+
+
+    <button
+      id="device-power-close"
+      type="button"
+    >
+      Close
+    </button>
+
+  </dialog>
+  <script src="/static/power.js"></script>
 
 </body>
-
 </html>

@@ -13,7 +13,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from tracker import FlightTracker
-
+from device_power import DevicePower, PowerControlError
 
 FRONTEND_DIR = (
     Path(__file__).resolve().parent.parent / "frontend"
@@ -466,6 +466,8 @@ async def lifespan(app):
 
     app.state.tracker = tracker
 
+    app.state.device_power = DevicePower()
+
     app.state.max_updates = max_updates
 
     app.state.session_duration_seconds = session_minutes * 60
@@ -704,3 +706,95 @@ async def resume(request: Request):
 
 
     return polling_info(app)
+
+# Report device power control availability.
+@app.get("/api/device/power")
+async def device_power_status():
+
+    power = app.state.device_power
+
+    return {
+
+        "enabled": power.mode != "disabled",
+
+        "mode": power.mode
+
+    }
+
+
+# Execute an explicitly confirmed local power action.
+@app.post("/api/device/power/{action}")
+async def device_power_action(
+    action: str,
+    request: Request
+):
+
+    # Restrict power actions to the local kiosk.
+    if (
+        request.client is None
+
+        or request.client.host != "127.0.0.1"
+
+        or request.headers.get("host")
+        != "127.0.0.1:8000"
+
+        or request.headers.get("origin")
+        != "http://127.0.0.1:8000"
+
+        or request.headers.get("x-flight-tracker-power")
+        != "confirm"
+
+        or request.headers.get(
+            "sec-fetch-site",
+            "same-origin"
+        ) != "same-origin"
+    ):
+
+        raise HTTPException(
+
+            status_code=403,
+
+            detail="Local confirmed request required."
+
+        )
+
+
+    power = app.state.device_power
+
+    if power.mode == "disabled":
+
+        raise HTTPException(
+
+            status_code=403,
+
+            detail="Device power controls are disabled."
+
+        )
+
+
+    try:
+
+        return await asyncio.to_thread(
+            power.request,
+            action
+        )
+
+    except ValueError as error:
+
+        raise HTTPException(
+
+            status_code=400,
+
+            detail=str(error)
+
+        ) from error
+
+    except PowerControlError as error:
+
+        raise HTTPException(
+
+            status_code=409,
+
+            detail=str(error)
+
+        ) from error

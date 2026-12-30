@@ -1358,3 +1358,140 @@ body:has(#details:not([hidden])) .leaflet-right {
   }
 
 }
+
+/* ==================================================
+   DEVICE POWER CONTROLS
+   ================================================== */
+
+#device-power-open {
+
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 8px 14px;
+
+  border: 1px solid #587080;
+  border-radius: 6px;
+
+  background: #243744;
+  color: #edf5fa;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+
+#device-power-dialog {
+
+  position: fixed;
+  inset: 0;
+  margin: auto;
+
+  box-sizing: border-box;
+
+  width: min(400px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+
+  overflow-y: auto;
+  padding: 20px;
+
+  border: 1px solid #587080;
+  border-radius: 12px;
+
+  background: #14232d;
+  color: #edf5fa;
+}
+
+
+#device-power-dialog::backdrop {
+
+  background: rgba(0, 0, 0, 0.7);
+}
+
+
+#device-power-title {
+
+  margin: 0 0 16px;
+
+  font-size: 24px;
+  font-weight: 700;
+}
+
+
+#device-power-menu,
+#device-power-confirm {
+
+  display: grid;
+  gap: 12px;
+}
+
+
+#device-power-dialog button {
+
+  min-height: 48px;
+  width: 100%;
+
+  padding: 10px 14px;
+
+  border: 1px solid #587080;
+  border-radius: 6px;
+
+  background: #243744;
+  color: #edf5fa;
+
+  font-size: 18px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+
+#device-power-shutdown,
+#device-power-execute {
+
+  border-color: #b96363 !important;
+  background: #632e33 !important;
+
+  color: #ffe0e0 !important;
+}
+
+
+#device-power-confirm-text,
+#device-power-message {
+
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+
+#device-power-message {
+
+  margin: 14px 0;
+}
+
+
+#device-power-message:empty {
+
+  display: none;
+}
+
+
+#device-power-close {
+
+  margin-top: 14px;
+}
+
+
+#device-power-dialog button:disabled {
+
+  opacity: 0.5;
+  cursor: default;
+}
+
+
+#device-power-open[hidden],
+#device-power-dialog [hidden] {
+
+  display: none !important;
+}
