@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Flight Tracker Kiosk
+Comment=Automatically launch the flight tracker display
+Exec=/home/ilia/.local/bin/flight-tracker-kiosk
+Terminal=false

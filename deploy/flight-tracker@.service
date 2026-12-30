@@ -1,0 +1,29 @@
+[Unit]
+Description=Flight Tracker V2 Backend
+Wants=network-online.target
+Requires=systemd-time-wait-sync.service
+After=network-online.target systemd-time-wait-sync.service
+
+[Service]
+Type=simple
+
+User=%i
+WorkingDirectory=/home/%i/Flight-Tracker-V2
+
+Environment=PYTHONUNBUFFERED=1
+Environment=MOCK_MODE=true
+Environment=MAX_UPDATES=5
+
+ExecStartPre=/bin/sh -c '/usr/bin/timedatectl show --property=NTPSynchronized --value | /usr/bin/grep -qx yes'
+
+ExecStart=/home/%i/Flight-Tracker-V2/.venv/bin/python -m uvicorn main:app --app-dir backend --host 127.0.0.1 --port 8000
+
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=45
+
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
