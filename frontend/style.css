@@ -1517,3 +1517,27 @@ aside:has(#device-power-open) p:has(#updated) {
 
   margin-top: 0;
 }
+
+/* Remove the unused status panel space during live tracking. */
+aside:has(#device-power-open:not([hidden])):has(#message[data-state="live"]):has(#resume-tracking[hidden]) {
+
+  width: fit-content;
+  min-width: 0;
+
+  height: auto;
+  min-height: 0;
+
+  padding: 0;
+
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+
+}
+
+#device-power-open {
+
+  width: auto;
+  margin: 0;
+}
