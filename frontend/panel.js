@@ -400,30 +400,11 @@ function renderPanel(plane, age, mode) {
   const rate = plane.vertical_rate_fpm;
 
 
-  // Aircraft Mach number.
-  panelText(
-    "stat-mach",
-    formatMachNumber(plane.mach)
-  );
-
-
   // Aircraft vertical movement.
   panelText(
     "stat-flight-status",
     classifyVerticalMovement(rate)
   );
-
-
-  const arrow = rate > 0
-
-    ? "↑ "
-
-    : rate < 0
-
-      ? "↓ "
-
-      : "";
-
 
   // Prefer aircraft heading when available.
   const headingKnown =
@@ -446,20 +427,6 @@ function renderPanel(plane, age, mode) {
 
     value(plane.ground_speed_kt, " kt")
   );
-
-
-  // Aircraft vertical rate.
-  panelText(
-
-    "stat-rate",
-
-    Number.isFinite(rate)
-
-      ? arrow + value(Math.abs(rate), " fpm")
-
-      : "–"
-  );
-
 
   // Heading or ground track.
   panelText(
