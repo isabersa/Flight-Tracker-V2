@@ -1317,3 +1317,33 @@ body:has(#details:not([hidden])) .leaflet-right {
     font-size: 16px;
   }
 }
+
+/* Compact aircraft identification for the 7-inch LCD. */
+@media (max-height: 650px) {
+
+  .aircraft-identification {
+
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    padding-block: 6px;
+
+  }
+
+  #details-model {
+
+    margin: 0;
+    min-width: 0;
+    max-width: 100%;
+
+  }
+
+  #details-maker {
+
+    margin: 0;
+    white-space: nowrap;
+
+  }
+
+}
