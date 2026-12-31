@@ -19,6 +19,7 @@ exec flock -n "$XDG_RUNTIME_DIR/flight-tracker-kiosk.lock" \
     chromium \
     --ozone-platform=wayland \
     --kiosk \
+    --password-store=basic \
     --no-first-run \
     --noerrdialogs \
     --user-data-dir="$HOME/.local/share/flight-tracker/chromium" \
